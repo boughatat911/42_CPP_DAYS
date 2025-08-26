@@ -1,44 +1,51 @@
 #include "Contact.hpp"
 
-void setFirstName(std::string first)
+void Contact::setFirstName(const std::string& first)
 {
-	Contact test;
-	test.setFirstName(first);
+	first_name = first;
 }
-void setLastName(std::string& last);
-void setNickname(std::string& nick);
-void setPhoneNumber(std::string& phone);
-void setDarkestSecret(std::string& secret);
 
-		// Getters
-std::string getFirstName();
-std::string getLastName();
-std::string getNickname();
-std::string getPhoneNumber();
-std::string getDarkestSecret();
-
-
-int main()
+void Contact::setLastName(const std::string& last)
 {
-	std::string first;
+	last_name = last;
+}
 
-	while (1)
-	{
-		std::cin >> first;
-		if (first == "EXIT")
-		{
-			std::cout << "exit 1\n";
-		}
-		else if (first == "SWAP")
-		{
-			std::cout << "swap 2\n";
-		}
-		else
-		{
+void Contact::setNickname(const std::string& nick)
+{
+	nickname = nick;
+}
 
-			std::cout << "error 3\n";
-		return 1;
-		}
-	}
-	
+void Contact::setPhoneNumber(const std::string& phone)
+{
+	phone_number = phone;
+}
+
+void Contact::setDarkestSecret(const std::string& secret)
+{
+	darkest_secret = secret;
+}
+
+std::string Contact::getFirstName() const
+{
+	return first_name;
+}
+
+std::string Contact::getLastName() const
+{
+	return last_name;
+}
+
+std::string Contact::getNickname() const
+{
+	return nickname;
+}
+
+std::string Contact::getPhoneNumber() const
+{
+	return phone_number;
+}
+
+std::string Contact::getDarkestSecret() const
+{
+	return darkest_secret;
 }

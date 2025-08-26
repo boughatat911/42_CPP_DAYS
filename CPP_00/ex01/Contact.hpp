@@ -1,29 +1,8 @@
 #ifndef CONTACT_H
 #define CONTACT_H
 
-#include "PhoneBook.hpp"
 #include <iostream>
 #include <string>
-
-// // class Contact{
-// // 	public :
-// // 	char	*first_name;
-// // 	char	*last_name;
-// // 	char	*Nickname;
-// // 	int	phone_number;
-
-// // };
-
-// // class PhoneBook{
-	
-// // };
-
-// int main(int ac, char **av)
-// {
-// 	int i = 0;
-// 	std::cout << "ls\n";
-
-// }
 
 class Contact
 {
@@ -36,11 +15,11 @@ class Contact
 
 	public:
 		// Setters
-		void setFirstName(std::string& first);
-		void setLastName(std::string& last);
-		void setNickname(std::string& nick);
-		void setPhoneNumber(std::string& phone);
-		void setDarkestSecret(std::string& secret);
+		void setFirstName(const std::string& first);
+		void setLastName(const std::string& last);
+		void setNickname(const std::string& nick);
+		void setPhoneNumber(const std::string& phone);
+		void setDarkestSecret(const std::string& secret);
 
 		// Getters
 		std::string getFirstName() const;

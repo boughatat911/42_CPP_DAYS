@@ -1,30 +1,37 @@
 #include <iostream>
-#include <cstring> // for strcmp
+#include <string>
 #include "PhoneBook.hpp"
-
-void PhoneBook::displayContacts()
-{
-	
-}
 
 int main()
 {
-	PhoneBook phone_b;
-	std::string first;
+	PhoneBook phonebook;
+	std::string command;
+
+	std::cout << "Welcome to My Awesome PhoneBook!" << std::endl;
+	std::cout << "Available commands: ADD, SEARCH, EXIT" << std::endl;
 
 	while (1)
 	{
-		std::getline(std::cin, first);
-		if (first == "ADD")
+		std::cout << "\nEnter command: ";
+		std::getline(std::cin, command);
+		
+		if (command == "ADD")
 		{
-			std::cout << "entry your informtion one by one\n";
-			phone_b.addContact(); 	
+			phonebook.addContact();
 		}
-		else if (first == "SEARCH")
+		else if (command == "SEARCH")
 		{
-			phone_b.displayContacts();
+			phonebook.displayContacts();
 		}
-		else if (first == "EXIT")
+		else if (command == "EXIT")
+		{
+			std::cout << "Goodbye! All contacts will be lost." << std::endl;
 			break;
+		}
+		else
+		{
+			std::cout << "Invalid command. Please use ADD, SEARCH, or EXIT." << std::endl;
+		}
 	}
+	return 0;
 }

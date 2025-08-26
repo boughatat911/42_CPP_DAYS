@@ -1,8 +1,8 @@
-NAME	=	megaphone
+NAME	=	phonebook
 
 RM		=	rm -f
 
-SRC		=	megaphone.cpp
+SRC		=	main.cpp Contact.cpp PhoneBook.cpp
 
 CFLAGS	=	-Wall -Wextra -Werror -std=c++98
 
@@ -25,3 +25,5 @@ fclean	:	clean
 	$(RM) $(NAME)
 
 re		:	fclean all
+
+.PHONY	:	all clean fclean re
