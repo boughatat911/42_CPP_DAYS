@@ -1,29 +1,30 @@
 #include <iostream>
 #include <cstring> // for strcmp
+#include "PhoneBook.hpp"
+
+void PhoneBook::displayContacts()
+{
+	
+}
 
 int main()
 {
+	PhoneBook phone_b;
 	std::string first;
+
 	while (1)
 	{
-		std::cin >> first;
+		std::getline(std::cin, first);
 		if (first == "ADD")
 		{
 			std::cout << "entry your informtion one by one\n";
-			std::cin >> first;
-			while (1)
-			{
-				/* code */
-			}
-			
+			phone_b.addContact(); 	
 		}
 		else if (first == "SEARCH")
 		{
-			std::cout << "search 2\n";
+			phone_b.displayContacts();
 		}
 		else if (first == "EXIT")
-		{
-			std::cout << "EXIT 3\n";
-		}
+			break;
 	}
 }
