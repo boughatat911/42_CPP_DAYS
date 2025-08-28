@@ -13,9 +13,10 @@ int main()
 	while (1)
 	{
 		std::cout << "\nEnter command: ";
-		std::getline(std::cin, command);
-		
-		if (command == "ADD")
+		// std::getline(std::cin, command);
+		if (!std::getline(std::cin, command))
+			break;
+		else if (command == "ADD")
 		{
 			phonebook.addContact();
 		}

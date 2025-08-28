@@ -14,8 +14,8 @@ class PhoneBook
 	public:
 		PhoneBook(); // Constructor to initialize index and count
 		void addContact();
-		void displayContacts() const;
-		void displayContact(int index) const;
+		void displayContacts();
+		void displayContact(int index);
 };
 
 #endif

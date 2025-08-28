@@ -15,18 +15,18 @@ class Contact
 
 	public:
 		// Setters
-		void setFirstName(const std::string& first);
-		void setLastName(const std::string& last);
-		void setNickname(const std::string& nick);
-		void setPhoneNumber(const std::string& phone);
-		void setDarkestSecret(const std::string& secret);
+		void setFirstName();
+		void setLastName();
+		void setNickname();
+		void setPhoneNumber();
+		void setDarkestSecret();
 
 		// Getters
-		std::string getFirstName() const;
-		std::string getLastName() const;
-		std::string getNickname() const;
-		std::string getPhoneNumber() const;
-		std::string getDarkestSecret() const;
+		std::string getFirstName();
+		std::string getLastName();
+		std::string getNickname();
+		std::string getPhoneNumber();
+		std::string getDarkestSecret();
 };
 
 #endif
