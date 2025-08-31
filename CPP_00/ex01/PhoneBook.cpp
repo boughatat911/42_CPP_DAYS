@@ -5,7 +5,7 @@
 
 PhoneBook::PhoneBook()
 {
-	total_contacts = 0;
+	total = 0;
 }
 
 void PhoneBook::addContact()
@@ -17,13 +17,34 @@ void PhoneBook::addContact()
 	new_contact.setNickname();
 	new_contact.setPhoneNumber();
 	new_contact.setDarkestSecret();
-	t
+	contacts[index % 8] = new_contact;
+	total++;
 
 }
 
-void PhoneBook::displayContact(int index)
+void PhoneBook::displayContact()
 {
-	if (index < 0 || index >= total_contacts) {
+			std::string first;
+	while(1)
+	{
+
+		std::string str;
+		while (std::getline(std::cin, str))
+		{
+			if (std::empty(str))
+				return;
+			else if (ft_isd(str))
+				std::cout << "invalid input" << std::endl;
+			else
+			{
+				first_name = first;
+				return ;
+			}
+		}
+	}
+
+	}
+	if (index < 0 || index >= total) {
 		std::cout << "Invalid index.\n";
 		return;
 	}
