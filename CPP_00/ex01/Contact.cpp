@@ -63,7 +63,7 @@ int Contact::setLastName()
 			std::cout << "Invalid input\n";
 		else
 		{
-			first_name = str;
+			last_name = str;
 			return 0;
 		}
 	}
@@ -88,7 +88,7 @@ int Contact::setNickname()
 			std::cout << "Invalid input\n";
 		else
 		{
-			first_name = str;
+			nickname = str;
 			return 0;
 		}
 	}

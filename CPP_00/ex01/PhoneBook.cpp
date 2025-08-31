@@ -14,18 +14,9 @@ int PhoneBook::addContact()
 	if (new_contact.setFirstName() || new_contact.setLastName() || new_contact.setNickname() ||
 			new_contact.setPhoneNumber() || new_contact.setDarkestSecret())
 			return 1;
-	// new_contact.setFirstName();
-	// ;
-	// ;
-	// ;
-	// ;
 	contacts[total % 8] = new_contact;
 	total++;
 	return 0;
-}
-std::string	ft_str(std::string str)
-{
-	return str;
 }
 
 std::string get_string(std::string str)
@@ -36,6 +27,7 @@ std::string get_string(std::string str)
 		check = check.substr(0, 9) + '.';
 	return check;
 }
+
 void PhoneBook::displayContacts()
 {
 	int total_i = total;
