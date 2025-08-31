@@ -9,10 +9,10 @@ class PhoneBook
 	private:
 		Contact contacts[8]; // Fixed-size array of 8 contacts
 		int		index; // Tracks where to add the next contact (0 to 7)
-		int		total; // How many contacts are currently saved (max 8)
+		int		total;
 
 	public:
-		PhoneBook(); // Constructor to initialize index and count
+		PhoneBook();
 		int addContact();
 		void displayContacts();
 		void displayContact();

@@ -73,13 +73,11 @@ void PhoneBook::displayContact()
 		}
 	}
 
-	// if (index < 0 || index >= total) 
 	if (index <= 0) 
 	{
 		std::cout << "Invalid index.\n";
 		return;
 	}
-	// index--;
 	std::cout << "\nContact Details:\n";
 	std::cout << "First Name: " << contacts[index - 1].getFirstName() << std::endl;
 	std::cout << "Last Name: " << contacts[index - 1].getLastName() << std::endl;
