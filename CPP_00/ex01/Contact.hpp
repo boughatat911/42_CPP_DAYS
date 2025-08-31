@@ -15,14 +15,12 @@ class Contact
 		std::string darkest_secret;
 
 	public:
-		// Setters
 		int setFirstName();
 		int setLastName();
 		int setNickname();
 		int setPhoneNumber();
 		int setDarkestSecret();
 
-		// Getters
 		std::string getFirstName();
 		std::string getLastName();
 		std::string getNickname();

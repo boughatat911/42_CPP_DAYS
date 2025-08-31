@@ -8,7 +8,7 @@ int main()
 	std::string command;
 
 	std::cout << "Welcome to My Awesome PhoneBook!" << std::endl;
-	std::cout << "Available commands: ADD, SEARCH, EXIT" << std::endl;
+	std::cout << "Available commands: ADD or SEARCH or EXIT" << std::endl;
 
 	while (1)
 	{
@@ -30,10 +30,10 @@ int main()
 		}
 		else if (command == "EXIT")
 		{
-			std::cout << "Goodbye! All contacts will be lost." << std::endl;
+			std::cout << "Goodbye! All contacts will be lost" << std::endl;
 			return 0;
 		}
 		else
-			std::cout << "Invalid command. Please use ADD or SEARCH or EXIT." << std::endl;
+			std::cout << "Invalid command. Please use ADD or SEARCH or EXIT" << std::endl;
 	}
 }

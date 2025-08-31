@@ -1,6 +1,6 @@
 #include "Contact.hpp"
- #include <string>
-    #include <iostream>
+#include <string>
+#include <iostream>
 
 bool ft_alpha(std::string str)
 {
@@ -101,8 +101,8 @@ int Contact::setPhoneNumber()
 	while (1)
 	{
 		std::string str;
+	
 		std::cout << "Enter Phone Number: ";
-		// std::getline(std::cin, str);
 		if (!std::getline(std::cin, str))
 			return 1;
 		else if (str.empty())
@@ -115,20 +115,16 @@ int Contact::setPhoneNumber()
 			return 0;
 		}
 	}
-
-
 }
 
 int Contact::setDarkestSecret()
 {
-
 	std::string secret;
 
 	while (1)
 	{
 		std::string str;
 		std::cout << "Enter Darkestsecret: ";
-		// std::getline(std::cin, str);
 		if (!std::getline(std::cin, str))
 			return 1;
 		else if (str.empty())
