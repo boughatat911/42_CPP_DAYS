@@ -13,14 +13,15 @@ int main()
 	while (1)
 	{
 		std::cout << "\nEnter command: ";
-		// std::getline(std::cin, command);
 		if (!std::getline(std::cin, command))
-			break;
+		{
+			std::cout << "\nInput ended. Exiting...\n";
+			return 1;
+		}
 		else if (command == "ADD")
 		{
 			if (phonebook.addContact())
-				return 0;
-
+				return 1;
 		}
 		else if (command == "SEARCH")
 		{
@@ -30,12 +31,9 @@ int main()
 		else if (command == "EXIT")
 		{
 			std::cout << "Goodbye! All contacts will be lost." << std::endl;
-			break;
+			return 0;
 		}
 		else
-		{
 			std::cout << "Invalid command. Please use ADD or SEARCH or EXIT." << std::endl;
-		}
 	}
-	return 0;
 }

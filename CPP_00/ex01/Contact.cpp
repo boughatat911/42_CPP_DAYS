@@ -21,19 +21,21 @@ bool ft_isdigit(std::string str)
 
 int Contact::setFirstName()
 {
-	std::string first;
+	std::string str;
 
 	while (1)
 	{
-		std::string str;
 		std::cout << "Enter First Name: ";
-		// std::getline(std::cin, str);
-		// if (str.empty())
-			// std::cout << "Try again not accept empty string\n";
+
 		if (!std::getline(std::cin, str))
+		{
+			std::cout << "\nInput ended. Exiting...\n";
 			return 1;
-		else if (!str.empty() && !ft_alpha(str))
-			std::cout << "invalid input" << std::endl;
+		}
+		if (str.empty())
+			std::cout << "First name cannot be empty. Try again \n";
+		else if (!ft_alpha(str))
+			std::cout << "Invalid input\n";
 		else
 		{
 			first_name = str;
@@ -44,20 +46,24 @@ int Contact::setFirstName()
 
 int Contact::setLastName()
 {
-	std::string last;
+	std::string str;
 
 	while (1)
 	{
-		std::string str;
 		std::cout << "Enter Last Name: ";
-		// std::getline(std::cin, str);
+
 		if (!std::getline(std::cin, str))
+		{
+			std::cout << "\nInput ended. Exiting...\n";
 			return 1;
-		else if (!str.empty() && !ft_alpha(str))
-			std::cout << "invalid input" << std::endl;
+		}
+		if (str.empty())
+			std::cout << "Last name cannot be empty. Try again \n";
+		else if (!ft_alpha(str))
+			std::cout << "Invalid input\n";
 		else
 		{
-			last_name = str;
+			first_name = str;
 			return 0;
 		}
 	}
@@ -65,20 +71,24 @@ int Contact::setLastName()
 
 int Contact::setNickname()
 {
-	std::string nick;
+	std::string str;
 
 	while (1)
 	{
-		std::string str;
-		std::cout << "Enter Nickame: ";
-		// std::getline(std::cin, str);
+		std::cout << "Enter Nickname: ";
+
 		if (!std::getline(std::cin, str))
+		{
+			std::cout << "\nInput ended. Exiting...\n";
 			return 1;
-		else if (!str.empty() && !ft_alpha(str))
-			std::cout << "invalid input" << std::endl;
+		}
+		if (str.empty())
+			std::cout << "Nickname cannot be empty. Try again \n";
+		else if (!ft_alpha(str))
+			std::cout << "Invalid input\n";
 		else
 		{
-			nickname = str;
+			first_name = str;
 			return 0;
 		}
 	}
@@ -128,7 +138,7 @@ int Contact::setDarkestSecret()
 		else
 		{
 			darkest_secret = str;
-			return 1;
+			return 0;
 		}
 	}
 }
