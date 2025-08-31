@@ -1,5 +1,6 @@
 #include "Contact.hpp"
-
+ #include <string>
+    #include <iostream>
 
 bool ft_alpha(std::string str)
 {
@@ -18,97 +19,97 @@ bool ft_isdigit(std::string str)
     return true;
 }
 
-void Contact::setFirstName()
+int Contact::setFirstName()
 {
 	std::string first;
 
 	while (1)
 	{
 		std::string str;
-		while (std::getline(std::cin, str))
+		std::cout << "Enter First Name: ";
+		// std::getline(std::cin, str);
+		// if (str.empty())
+			// std::cout << "Try again not accept empty string\n";
+		if (!std::getline(std::cin, str))
+			return 1;
+		else if (!str.empty() && !ft_alpha(str))
+			std::cout << "invalid input" << std::endl;
+		else
 		{
-			if (std::empty(str))
-				return;
-			else if (ft_alpha(str))
-				std::cout << "invalid input" << std::endl;
-			else
-			{
-				first_name = first;
-				return ;
-			}
+			first_name = str;
+			return 0;
 		}
 	}
 }
 
-void Contact::setLastName()
+int Contact::setLastName()
 {
 	std::string last;
 
 	while (1)
 	{
 		std::string str;
-		while (std::getline(std::cin, str))
+		std::cout << "Enter Last Name: ";
+		// std::getline(std::cin, str);
+		if (!std::getline(std::cin, str))
+			return 1;
+		else if (!str.empty() && !ft_alpha(str))
+			std::cout << "invalid input" << std::endl;
+		else
 		{
-			if (std::empty(str))
-				return;
-			else if (ft_alpha(str))
-				std::cout << "invalid input" << std::endl;
-			else
-			{
-				last_name = last;
-				return ;
-			}
+			last_name = str;
+			return 0;
 		}
 	}
 }
 
-void Contact::setNickname()
+int Contact::setNickname()
 {
 	std::string nick;
 
 	while (1)
 	{
 		std::string str;
-		while (std::getline(std::cin, str))
+		std::cout << "Enter Nickame: ";
+		// std::getline(std::cin, str);
+		if (!std::getline(std::cin, str))
+			return 1;
+		else if (!str.empty() && !ft_alpha(str))
+			std::cout << "invalid input" << std::endl;
+		else
 		{
-			if (std::empty(str))
-				return;
-			else if (ft_alpha(str))
-				std::cout << "invalid input" << std::endl;
-			else
-			{
-				nickname = nick;
-				return ;
-			}
+			nickname = str;
+			return 0;
 		}
 	}
 }
 
-void Contact::setPhoneNumber()
+int Contact::setPhoneNumber()
 {
 	std::string phone;
 
 	while (1)
 	{
 		std::string str;
-		while (std::getline(std::cin, str))
+		std::cout << "Enter Phone Number: ";
+		// std::getline(std::cin, str);
+		if (!std::getline(std::cin, str))
+			return 1;
+		else if (str.empty())
+			std::cout << "Try again not accept empty string\n";
+		else if (!ft_isdigit(str))
+			std::cout << "invalid input" << std::endl;
+		else
 		{
-			if (std::empty(str))
-				return;
-			else if (ft_isdigit(str))
-				std::cout << "invalid input" << std::endl;
-			else
-			{
-				phone_number = phone;
-				return ;
-			}
+			phone_number = str;
+			return 0;
 		}
 	}
 
 
 }
 
-void Contact::setDarkestSecret()
+int Contact::setDarkestSecret()
 {
 
 	std::string secret;
@@ -116,17 +117,18 @@ void Contact::setDarkestSecret()
 	while (1)
 	{
 		std::string str;
-		while (std::getline(std::cin, str))
+		std::cout << "Enter Darkestsecret: ";
+		// std::getline(std::cin, str);
+		if (!std::getline(std::cin, str))
+			return 1;
+		else if (str.empty())
+			std::cout << "Try again not accept empty string\n";
+		else if (!ft_alpha(str))
+			std::cout << "invalid input" << std::endl;
+		else
 		{
-			if (std::empty(str))
-				return;
-			else if (ft_alpha(str))
-				std::cout << "invalid input" << std::endl;
-			else
-			{
-				darkest_secret = secret;
-				return ;
-			}
+			darkest_secret = str;
+			return 1;
 		}
 	}
 }

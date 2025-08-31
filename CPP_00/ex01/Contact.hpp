@@ -4,6 +4,7 @@
 #include <iostream>
 #include <string>
 
+bool ft_isdigit(std::string str);
 class Contact
 {
 	private:
@@ -15,11 +16,11 @@ class Contact
 
 	public:
 		// Setters
-		void setFirstName();
-		void setLastName();
-		void setNickname();
-		void setPhoneNumber();
-		void setDarkestSecret();
+		int setFirstName();
+		int setLastName();
+		int setNickname();
+		int setPhoneNumber();
+		int setDarkestSecret();
 
 		// Getters
 		std::string getFirstName();

@@ -18,7 +18,9 @@ int main()
 			break;
 		else if (command == "ADD")
 		{
-			phonebook.addContact();
+			if (phonebook.addContact())
+				return 0;
+
 		}
 		else if (command == "SEARCH")
 		{
@@ -32,7 +34,7 @@ int main()
 		}
 		else
 		{
-			std::cout << "Invalid command. Please use ADD, SEARCH, or EXIT." << std::endl;
+			std::cout << "Invalid command. Please use ADD or SEARCH or EXIT." << std::endl;
 		}
 	}
 	return 0;

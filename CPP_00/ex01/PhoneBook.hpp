@@ -3,7 +3,7 @@
 
 #include "Contact.hpp"
 #include <string>
-
+bool ft_isdigit(std::string str);
 class PhoneBook
 {
 	private:
@@ -13,9 +13,9 @@ class PhoneBook
 
 	public:
 		PhoneBook(); // Constructor to initialize index and count
-		void addContact();
+		int addContact();
 		void displayContacts();
-		void displayContact(int index);
+		void displayContact();
 };
 
 #endif
