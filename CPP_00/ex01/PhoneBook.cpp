@@ -28,13 +28,13 @@ std::string get_string(std::string str)
 	return check;
 }
 
-void PhoneBook::displayContacts()
+int PhoneBook::displayContacts()
 {
 	int total_i = total;
 	if (!total_i)
 	{
 		std::cout << "The PhoneBook is empty !\n";
-		return ;
+		return 0;
 	}
 	if (total_i > 8)
 		total_i = 8;
@@ -52,7 +52,7 @@ void PhoneBook::displayContacts()
 		std::cout << std::setw(10) << get_string(contacts[i].getNickname()) << "|";
 		std::cout << "\n--------------------------------------------\n";
 	}	
-
+	return 1;
 }
 void PhoneBook::displayContact()
 {

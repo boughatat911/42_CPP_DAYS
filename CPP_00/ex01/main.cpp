@@ -25,8 +25,8 @@ int main()
 		}
 		else if (command == "SEARCH")
 		{
-			phonebook.displayContacts();
-			phonebook.displayContact();
+			if (phonebook.displayContacts())
+				phonebook.displayContact();
 		}
 		else if (command == "EXIT")
 		{

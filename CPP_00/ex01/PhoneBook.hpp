@@ -14,7 +14,7 @@ class PhoneBook
 	public:
 		PhoneBook();
 		int addContact();
-		void displayContacts();
+		int displayContacts();
 		void displayContact();
 };
 
