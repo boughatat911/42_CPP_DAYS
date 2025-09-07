@@ -21,10 +21,10 @@ Account::Account(int initial_deposit)
 }
 Account::~Account(void)
 {
-    _displayTimestamp();
-    std::cout << " index:" << _accountIndex
-              << ";amount:" << _amount
-              << ";closed" << std::endl;
+	_displayTimestamp();
+	std::cout << " index:" << _accountIndex
+				<< ";amount:" << _amount
+				<< ";closed" << std::endl;
 }
 // ***********************************
 int	Account::getNbAccounts( void )
