@@ -8,7 +8,7 @@ class PhoneBook
 {
 	private:
 		Contact contacts[8]; // Fixed-size array of 8 contacts
-		int		index; // Tracks where to add the next contact (0 to 7)
+		long		index; // Tracks where to add the next contact (0 to 7)
 		int		total;
 
 	public:

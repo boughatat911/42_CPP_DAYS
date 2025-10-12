@@ -15,7 +15,7 @@ int main()
 		std::cout << "\nEnter command: ";
 		if (!std::getline(std::cin, command))
 		{
-			std::cout << "\nInput ended. Exiting...\n";
+			std::cout << "\nInput ended Exiting...\n";
 			return 1;
 		}
 		else if (command == "ADD")
@@ -30,10 +30,10 @@ int main()
 		}
 		else if (command == "EXIT")
 		{
-			std::cout << "Goodbye! All contacts will be lost" << std::endl;
+			std::cout << "Goodbye! All contacts will be lost!" << std::endl;
 			return 0;
 		}
 		else
-			std::cout << "Invalid command. Please use ADD or SEARCH or EXIT" << std::endl;
+			std::cout << "Invalid command Please use ADD or SEARCH or EXIT" << std::endl;
 	}
 }

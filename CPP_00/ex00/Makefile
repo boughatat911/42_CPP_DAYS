@@ -1,27 +1,22 @@
-NAME	=	megaphone
+NAME    = megaphone
+CXX     = c++
+CFLAGS  = -Wall -Wextra -Werror -std=c++98
+SRC     = megaphone.cpp
+OBJ     = $(SRC:.cpp=.o)
+RM      = rm -f
 
-RM		=	rm -f
+all: $(NAME)
 
-SRC		=	megaphone.cpp
+$(NAME): $(OBJ)
+	$(CXX) $(CFLAGS) $(OBJ) -o $(NAME)
 
-CFLAGS	=	-Wall -Wextra -Werror -std=c++98
+%.o: %.cpp
+	$(CXX) $(CFLAGS) -c $< -o $@
 
-OBJ		=	$(SRC:.cpp=.o)
-
-CC		=	c++
-
-all		:	$(NAME)
-
-$(NAME)	:	$(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
-
-%.o		:	%.cpp
-	$(CC) $(CFLAGS) -c $< -o $@
-
-clean	:
+clean:
 	$(RM) $(OBJ)
 
-fclean	:	clean
+fclean: clean
 	$(RM) $(NAME)
 
-re		:	fclean all
+re: fclean all

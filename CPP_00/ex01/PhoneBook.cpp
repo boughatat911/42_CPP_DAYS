@@ -2,6 +2,7 @@
 #include <iostream>
 #include <iomanip>
 #include <cstdlib>
+
 PhoneBook::PhoneBook()
 {
 	total = 0;
@@ -13,28 +14,26 @@ int PhoneBook::addContact()
 
 	if (new_contact.setFirstName() || new_contact.setLastName() || new_contact.setNickname() ||
 			new_contact.setPhoneNumber() || new_contact.setDarkestSecret())
-			return 1;
+			return (1);
 	contacts[total % 8] = new_contact;
 	total++;
 	return 0;
 }
 
-std::string get_string(std::string str)
-{
-	std::string check = str;
-
-	if (check.length() > 10)
-		check = check.substr(0, 9) + '.';
-	return check;
-}
+// std::string get_string(std::string str)
+// {
+// 	std::string check = str;
+// 	return 
+// }
 
 int PhoneBook::displayContacts()
 {
 	int total_i = total;
+	
 	if (!total_i)
 	{
 		std::cout << "The PhoneBook is empty !\n";
-		return 0;
+		return (0);
 	}
 	if (total_i > 8)
 		total_i = 8;
@@ -47,13 +46,14 @@ int PhoneBook::displayContacts()
 	std::cout << "\n--------------------------------------------\n";
 	for (int i = 0; i < total_i; i++){
 		std::cout << std::setw(10) << i + 1 << "|";
-		std::cout << std::setw(10) << get_string(contacts[i].getFirstName()) << "|";
-		std::cout << std::setw(10) << get_string(contacts[i].getLastName()) << "|";
-		std::cout << std::setw(10) << get_string(contacts[i].getNickname()) << "|";
+		std::cout << std::setw(10) << contacts[i].getFirstName() << "|";
+		std::cout << std::setw(10) << contacts[i].getLastName() << "|";
+		std::cout << std::setw(10) << contacts[i].getNickname() << "|";
 		std::cout << "\n--------------------------------------------\n";
 	}	
-	return 1;
+	return (1);
 }
+
 void PhoneBook::displayContact()
 {
 	while(1)
@@ -67,13 +67,12 @@ void PhoneBook::displayContact()
 			std::cout << "invalid input" << std::endl;
 		else
 		{
-			index = atoi(str.c_str());
-			std::cout << index;
+			index = atol(str.c_str());
 			break;
 		}
 	}
 
-	if (index <= 0) 
+	if (index <= 0 || index > total) 
 	{
 		std::cout << "Invalid index.\n";
 		return;
@@ -85,3 +84,4 @@ void PhoneBook::displayContact()
 	std::cout << "Phone Number: " << contacts[index - 1].getPhoneNumber() << std::endl;
 	std::cout << "Darkest Secret: " << contacts[index - 1].getDarkestSecret() << std::endl;
 }
+

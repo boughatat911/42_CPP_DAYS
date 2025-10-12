@@ -14,7 +14,7 @@ class Contact
 		std::string phone_number;
 		std::string darkest_secret;
 
-	public:
+	public:   // Access specifier
 		int setFirstName();
 		int setLastName();
 		int setNickname();
