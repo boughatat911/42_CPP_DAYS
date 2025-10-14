@@ -1,8 +1,6 @@
 #ifndef CONTACT_H
 #define CONTACT_H
-
 #include <iostream>
-#include <string>
 
 bool ft_isdigit(std::string str);
 class Contact

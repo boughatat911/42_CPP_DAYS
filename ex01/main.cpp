@@ -1,5 +1,4 @@
 #include <iostream>
-#include <string>
 #include "PhoneBook.hpp"
 
 int main()
@@ -15,7 +14,7 @@ int main()
 		std::cout << "\nEnter command: ";
 		if (!std::getline(std::cin, command))
 		{
-			std::cout << "\nInput ended. Exiting...\n";
+			std::cout << "\nExiting...\n";
 			return 1;
 		}
 		else if (command == "ADD")

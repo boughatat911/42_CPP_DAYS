@@ -1,7 +1,6 @@
 #include "PhoneBook.hpp"
-#include <iostream>
 #include <iomanip>
-#include <cstdlib>
+
 PhoneBook::PhoneBook()
 {
 	total = 0;
@@ -68,16 +67,16 @@ void PhoneBook::displayContact()
 		else
 		{
 			index = atoi(str.c_str());
-			std::cout << index;
 			break;
 		}
 	}
 
-	if (index <= 0) 
+	if (index <= 0 || index > 8) 
 	{
-		std::cout << "Invalid index.\n";
+		std::cout << "Invalid index\n";
 		return;
 	}
+
 	std::cout << "\nContact Details:\n";
 	std::cout << "First Name: " << contacts[index - 1].getFirstName() << std::endl;
 	std::cout << "Last Name: " << contacts[index - 1].getLastName() << std::endl;

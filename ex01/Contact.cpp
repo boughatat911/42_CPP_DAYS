@@ -1,6 +1,4 @@
 #include "Contact.hpp"
-#include <string>
-#include <iostream>
 
 bool ft_alpha(std::string str)
 {
