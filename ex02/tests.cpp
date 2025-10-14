@@ -11,9 +11,7 @@
 #include <algorithm>
 #include <functional>
 #include "Account.hpp"
-#include <iostream>
-#include <ctime>
-#include <functional>
+
 int		main( void ) {
 
 	typedef std::vector<Account::t>							  accounts_t;

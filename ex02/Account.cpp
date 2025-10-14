@@ -1,6 +1,5 @@
 #include "Account.hpp"
 #include <iostream>
-#include <ctime>
 
 int	Account::_nbAccounts = 0;
 int	Account::_totalAmount = 0;
@@ -8,9 +7,11 @@ int	Account::_totalNbDeposits = 0;
 int	Account::_totalNbWithdrawals = 0;
 
 Account::Account(int initial_deposit)
-	: _accountIndex(_nbAccounts), _amount(initial_deposit),
-	_nbDeposits(0), _nbWithdrawals(0)
 {
+	_accountIndex = _nbAccounts;
+	_amount = initial_deposit;
+	_nbDeposits = 0;
+	_nbWithdrawals = 0;
 	_nbAccounts++;
 	_totalAmount += initial_deposit;
 
@@ -19,6 +20,7 @@ Account::Account(int initial_deposit)
 				<< ";amount:" << _amount
 				<< ";created" << std::endl;
 }
+
 Account::~Account(void)
 {
 	_displayTimestamp();
@@ -26,15 +28,17 @@ Account::~Account(void)
 				<< ";amount:" << _amount
 				<< ";closed" << std::endl;
 }
-// ***********************************
+
 int	Account::getNbAccounts( void )
 {
 	return _nbAccounts;
 }
+
 int	Account::getTotalAmount( void )
 {
 	return _totalAmount;
 }
+
 int	Account::getNbDeposits( void )
 {
 	return _totalNbDeposits;
@@ -44,6 +48,7 @@ int	Account::getNbWithdrawals( void )
 {
 	return _totalNbWithdrawals;
 }
+
 void Account::displayAccountsInfos( void )
 {
 	_displayTimestamp();
@@ -128,8 +133,3 @@ void	Account::_displayTimestamp( void )
 	std::strftime(buffer, sizeof(buffer), "[%Y%m%d_%H%M%S]", tm);
 	std::cout << buffer;
 }
-
-	// int				_accountIndex;
-	// int				_amount;
-	// int				_nbDeposits;
-	// int				_nbWithdrawals;
