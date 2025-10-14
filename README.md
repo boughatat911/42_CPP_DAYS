@@ -75,10 +75,59 @@ This project is part of the 42 school curriculum and introduces fundamental C++ 
 
 ## Essential C++ Concepts Explained
 
+### ⚠️ 42 Coding Standards
+In 42 school projects, certain practices are **FORBIDDEN**:
+- ❌ `using namespace std;` - Always use `std::` prefix
+- ❌ `#include <bits/stdc++.h>` - Include only necessary headers
+- ❌ Global variables - Use local variables and class members
+- ❌ Friend functions - Avoid unless absolutely necessary
+- ❌ C-style arrays in C++ - Use `std::vector` or `std::array`
+
+### 📅 C++98 Standard Compliance
+**CRITICAL**: All code must follow the **C++98 standard**:
+- ❌ No C++11 features (auto, range-based loops, nullptr, etc.)
+- ❌ No C++14 features (auto return types, generic lambdas, etc.)
+- ❌ No C++17 features (structured bindings, if constexpr, etc.)
+- ❌ No C++20 features (concepts, ranges, etc.)
+- ✅ Use only C++98-compliant syntax and features
+
+#### What C++98 Means for Beginners:
+**C++98** is the first standardized version of C++ (released in 1998). It's intentionally limited to teach fundamental concepts without modern shortcuts.
+
+**✅ C++98 Allowed:**
+```cpp
+// Traditional loops
+for (int i = 0; i < 10; i++) { }
+
+// Explicit type declarations
+std::string name = "Hello";
+int number = 42;
+
+// Traditional iterators
+std::vector<int>::iterator it;
+for (it = vec.begin(); it != vec.end(); ++it) { }
+```
+
+**❌ C++11+ Forbidden:**
+```cpp
+// NO: auto keyword
+auto name = "Hello";  // ❌ C++11 feature
+
+// NO: Range-based loops
+for (auto item : container) { }  // ❌ C++11 feature
+
+// NO: nullptr
+int* ptr = nullptr;  // ❌ C++11 feature (use NULL instead)
+
+// NO: Lambda functions
+auto func = []() { };  // ❌ C++11 feature
+```
+
 ### 🔧 Basic Syntax
 ```cpp
 #include <iostream>  // Preprocessor directive
-using namespace std; // Namespace declaration (optional)
+// Note: using namespace std; is FORBIDDEN in 42 projects
+// Always use std:: prefix for standard library elements
 ```
 
 ### 🏗️ Classes and Objects
@@ -92,6 +141,13 @@ public:
     ~MyClass() { }      // Destructor
     void publicMethod(); // Public interface
 };
+
+// Usage (42 style - always use std:: prefix)
+int main() {
+    MyClass obj;
+    std::cout << "Hello World" << std::endl;
+    return 0;
+}
 ```
 
 ### 📦 Encapsulation
@@ -161,6 +217,12 @@ class Account {
 ---
 
 ## How to Compile and Run
+
+**Important**: All code must compile with C++98 standard:
+```bash
+# Compile with C++98 standard
+g++ -std=c++98 -Wall -Wextra -Werror *.cpp -o program
+```
 
 ### Exercise 00 (Megaphone)
 ```bash
