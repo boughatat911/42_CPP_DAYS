@@ -221,7 +221,7 @@ class Account {
 **Important**: All code must compile with C++98 standard:
 ```bash
 # Compile with C++98 standard
-g++ -std=c++98 -Wall -Wextra -Werror *.cpp -o program
+c++ -std=c++98 -Wall -Wextra -Werror *.cpp -o program
 ```
 
 ### Exercise 00 (Megaphone)
