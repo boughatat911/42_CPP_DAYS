@@ -31,7 +31,7 @@ int main()
 	<<		insertion operator
 	>>		extraction operator
 
-	difference between encapsulation and abstraction in c++
+ 	difference between encapsulation and abstraction in c++
 	oop
 	object
 	class
