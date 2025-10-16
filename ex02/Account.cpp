@@ -24,6 +24,7 @@ Account::Account(int initial_deposit)
 Account::~Account(void)
 {
 	_displayTimestamp();
+
 	std::cout << " index:" << _accountIndex
 				<< ";amount:" << _amount
 				<< ";closed" << std::endl;
@@ -31,27 +32,28 @@ Account::~Account(void)
 
 int	Account::getNbAccounts( void )
 {
-	return _nbAccounts;
+	return (_nbAccounts);
 }
 
 int	Account::getTotalAmount( void )
 {
-	return _totalAmount;
+	return (_totalAmount);
 }
 
 int	Account::getNbDeposits( void )
 {
-	return _totalNbDeposits;
+	return (_totalNbDeposits);
 
 }
 int	Account::getNbWithdrawals( void )
 {
-	return _totalNbWithdrawals;
+	return (_totalNbWithdrawals);
 }
 
 void Account::displayAccountsInfos( void )
 {
 	_displayTimestamp();
+
 	std::cout << " accounts:" << _nbAccounts
 				<< ";total:" << _totalAmount
 				<< ";deposits:" << _totalNbDeposits
@@ -59,14 +61,6 @@ void Account::displayAccountsInfos( void )
 				<< std::endl;
 
 }
-
-// Account::Account( int initial_deposit )
-// {
-// }
-// Account::~Account( void )
-// {
-
-// }
 
 void	Account::makeDeposit( int deposit )
 {
@@ -78,6 +72,7 @@ void	Account::makeDeposit( int deposit )
 	_totalNbDeposits++;
 
 	_displayTimestamp();
+
 	std::cout << " index:" << _accountIndex
 				<< ";p_amount:" << p_amount
 				<< ";deposit:" << deposit
@@ -89,13 +84,14 @@ void	Account::makeDeposit( int deposit )
 bool	Account::makeWithdrawal( int withdrawal )
 {
 	_displayTimestamp();
+
 	std::cout << " index:" << _accountIndex
 				<< ";p_amount:" << _amount;
 
 	if (withdrawal > _amount)
 	{
 		std::cout << ";withdrawal:refused" << std::endl;
-		return false;
+		return (false);
 	}
 
 	_amount -= withdrawal;
@@ -108,15 +104,17 @@ bool	Account::makeWithdrawal( int withdrawal )
 				<< ";nb_withdrawals:" << _nbWithdrawals
 				<< std::endl;
 
-	return true;
+	return (true);
 }
 int		Account::checkAmount( void ) const
 {
-	return	_amount;
+	return	(_amount);
 }
+
 void	Account::displayStatus( void ) const
 {
 	_displayTimestamp();
+
 	std::cout << " index:" << _accountIndex
 				<< ";amount:" << _amount
 				<< ";deposits:" << _nbDeposits
@@ -126,10 +124,10 @@ void	Account::displayStatus( void ) const
 
 void	Account::_displayTimestamp( void )
 {
+	char buffer[20];
+
 	std::time_t t = std::time(NULL);
 	std::tm* tm = std::localtime(&t);
-
-	char buffer[20];
 	std::strftime(buffer, sizeof(buffer), "[%Y%m%d_%H%M%S]", tm);
 	std::cout << buffer;
 }

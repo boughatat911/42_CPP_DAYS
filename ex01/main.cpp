@@ -29,7 +29,7 @@ int main()
 		}
 		else if (command == "EXIT")
 		{
-			std::cout << "Goodbye! All contacts will be lost" << std::endl;
+			std::cout << "Goodbye!" << std::endl;
 			return 0;
 		}
 		else

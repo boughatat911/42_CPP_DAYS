@@ -2,19 +2,20 @@
 
 bool ft_alpha(std::string str)
 {
-	int i = 0;
+	size_t i = 0;
+
 	while (str[i]) 
 		if (!std::isalpha(str[i++]))
-		return false;
-	return true;
+		return (false);
+	return (true);
 }
 
 bool ft_isdigit(std::string str)
 {
-    for (size_t i = 0; i < str.length(); ++i)
-        if (!std::isdigit(str[i]))
-            return false;
-    return true;
+	for (size_t i = 0; i < str.length(); ++i)
+		if (!std::isdigit(str[i]))
+			return (false);
+	return (true);
 }
 
 int Contact::setFirstName()
@@ -27,8 +28,8 @@ int Contact::setFirstName()
 
 		if (!std::getline(std::cin, str))
 		{
-			std::cout << "\nInput ended. Exiting...\n";
-			return 1;
+			std::cout << "\nExiting...\n";
+			return (1);
 		}
 		if (str.empty())
 			std::cout << "First name cannot be empty. Try again \n";
@@ -37,7 +38,7 @@ int Contact::setFirstName()
 		else
 		{
 			first_name = str;
-			return 0;
+			return (0);
 		}
 	}
 }
@@ -52,8 +53,8 @@ int Contact::setLastName()
 
 		if (!std::getline(std::cin, str))
 		{
-			std::cout << "\nInput ended. Exiting...\n";
-			return 1;
+			std::cout << "\nExiting...\n";
+			return (1);
 		}
 		if (str.empty())
 			std::cout << "Last name cannot be empty. Try again \n";
@@ -62,7 +63,7 @@ int Contact::setLastName()
 		else
 		{
 			last_name = str;
-			return 0;
+			return (0);
 		}
 	}
 }
@@ -77,8 +78,8 @@ int Contact::setNickname()
 
 		if (!std::getline(std::cin, str))
 		{
-			std::cout << "\nInput ended. Exiting...\n";
-			return 1;
+			std::cout << "\nExiting...\n";
+			return (1);
 		}
 		if (str.empty())
 			std::cout << "Nickname cannot be empty. Try again \n";
@@ -87,7 +88,7 @@ int Contact::setNickname()
 		else
 		{
 			nickname = str;
-			return 0;
+			return (0);
 		}
 	}
 }
@@ -102,7 +103,10 @@ int Contact::setPhoneNumber()
 	
 		std::cout << "Enter Phone Number: ";
 		if (!std::getline(std::cin, str))
-			return 1;
+		{
+			std::cout << "\nExiting...\n";
+			return (1);
+		}
 		else if (str.empty())
 			std::cout << "Try again not accept empty string\n";
 		else if (!ft_isdigit(str))
@@ -110,7 +114,7 @@ int Contact::setPhoneNumber()
 		else
 		{
 			phone_number = str;
-			return 0;
+			return (0);
 		}
 	}
 }
@@ -124,7 +128,10 @@ int Contact::setDarkestSecret()
 		std::string str;
 		std::cout << "Enter Darkestsecret: ";
 		if (!std::getline(std::cin, str))
-			return 1;
+		{
+			std::cout << "\nExiting...\n";
+			return (1);
+		}
 		else if (str.empty())
 			std::cout << "Try again not accept empty string\n";
 		else if (!ft_alpha(str))
@@ -132,32 +139,32 @@ int Contact::setDarkestSecret()
 		else
 		{
 			darkest_secret = str;
-			return 0;
+			return (0);
 		}
 	}
 }
 
 std::string Contact::getFirstName() 
 {
-	return first_name;
+	return (first_name);
 }
 
 std::string Contact::getLastName() 
 {
-	return last_name;
+	return (last_name);
 }
 
 std::string Contact::getNickname() 
 {
-	return nickname;
+	return (nickname);
 }
 
 std::string Contact::getPhoneNumber() 
 {
-	return phone_number;
+	return (phone_number);
 }
 
 std::string Contact::getDarkestSecret() 
 {
-	return darkest_secret;
+	return (darkest_secret);
 }
