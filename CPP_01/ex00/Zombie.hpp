@@ -6,16 +6,15 @@
 
 class Zombie
 {
-private:
-    std::string name;
+	private:
+		std::string name;
 
-public:
-    Zombie(std::string name);
-    ~Zombie();
-    void announce(void);
+	public:
+		Zombie(std::string name);
+		~Zombie();
+		void announce(void);
 };
 
-// Free functions (NOT class members!)
 Zombie* newZombie(std::string name);
 void randomChump(std::string name);
 
