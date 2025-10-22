@@ -1,9 +1,9 @@
 NAME = BraiiiiiiinnnzzzZ
 
 CC = c++
-CFLAGS = -Wall -Wextra -Werror -std=c++98
+CFLAGS = -Wall -Wextra -Werror -std=c++98 #-g3 -fsanitize=address 
 
-SRC = main.cpp Zombie.cpp newZombie.cpp randomChump.cpp
+SRC = main.cpp Zombie.cpp
 OBJ = $(SRC:.cpp=.o)
 
 all: $(NAME)
@@ -21,5 +21,3 @@ fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
-
-.PHONY: all clean fclean re

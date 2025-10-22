@@ -2,19 +2,17 @@
 # define ZOMBIE_HPP
 
 #include <iostream>
-#include <string>
 
 class Zombie
 {
-private:
-    std::string name;
+    private:
+        std::string name;
 
-public:
-    Zombie(std::string name);
-    ~Zombie();
-    void announce(void);
+    public:
+        ~Zombie();
+        void set_Name(std::string name);
+        void announce(void);
 };
 
-// Free functions (NOT class members!)
-
+    Zombie* zombieHorde( int N, std::string name );
 #endif
