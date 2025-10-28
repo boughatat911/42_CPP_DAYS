@@ -1,9 +1,9 @@
-NAME = BRAIN
+NAME = Weapon
 
 CC = c++
 CFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRC = main.cpp HumanA.cpp Weapon.cpp HumanB.cpp
+SRC = main.cpp  Weapon.cpp  HumanA.cpp  HumanB.cpp
 OBJ = $(SRC:.cpp=.o)
 
 all: $(NAME)
@@ -11,7 +11,7 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	$(CC) $(OBJ) -o $(NAME)
 
-%.o: %.cpp Weapon.hpp HumanA.hpp HumanB.hpp
+%.o: %.cpp
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

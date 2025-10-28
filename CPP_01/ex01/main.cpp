@@ -2,7 +2,7 @@
 
 int main()
 {
-	int N = 5;
+	int N = 0;
 	int i = 0;
     Zombie *z = zombieHorde(N, "boughatat");
 

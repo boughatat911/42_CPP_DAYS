@@ -1,11 +1,12 @@
 #include "HumanA.hpp"
 
-HumanA::HumanA(std::string name, Weapon& weapon)
+HumanA::HumanA(std::string name, Weapon& w)
+	: name(name), weapon(w)
 {
-	this->name = name;
 }
 
 void HumanA::attack()
 {
-	std::cout << name << std::endl;
+	std::cout << name << " attacks with their " << weapon.getType() << std::endl;
 }
+
