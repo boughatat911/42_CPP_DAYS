@@ -29,35 +29,58 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+// std::string ft_replace(std::string line, std::string s1)
+std::string ft_replace(std::string line, const std::string& s1, const std::string& s2)
+{
+	if (s1.empty())
+	return line;
+	size_t i = 0;
+	size_t found;
+	std::string res;
+	while ((found = line.find(s1, i) != std::string::npos))
+	{
+		res += line.substr(i, found - i);
+		res += s2;
+		i = found + s1.length();
+	}
+	
+	
+	res += line.substr(i);
+	return res;
+}
 
 int main(int ac, char **av)
 {
-	if (ac != 2) {
-		std::cerr << "Usage: " << av[0] << " <filename>" << std::endl;
+	if (ac != 4)
+	{
+		std::cerr << "Error" <<  std::endl;
 		return 1;
 	}
-
+	
 	std::string infile = av[1];
 	std::string outfile = infile + ".replace";
-
+	std::string s1 = av[2];
+    std::string s2 = av[3];
 	std::ifstream fin(infile);   // read from this file
 	std::ofstream fout(outfile); // write to this file
-
+	
 	if (!fin.is_open() || !fout.is_open())
 	{
 		std::cerr << "Error opening file!" << std::endl;
 		return 1;
 	}
-
 	std::string line;
-	while (std::getline(fin, line))
+
+	while (std::getline(fin, line)) 
 	{
-		fout << line << std::endl;  // copy line to the new file
+		if (s1 == s2)
+			fout << line << "\n";
+		else
+			fout << ft_replace(line, s1, s2) << "\n";
 	}
 
 	fin.close();
 	fout.close();
 
-	std::cout << "File copied to: " << outfile << std::endl;
 	return 0;
 }

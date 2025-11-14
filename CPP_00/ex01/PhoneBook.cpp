@@ -16,6 +16,7 @@ int PhoneBook::addContact()
 			return (1);
 	contacts[total % 8] = new_contact;
 	total++;
+	
 	return (0);
 }
 
