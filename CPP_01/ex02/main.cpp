@@ -10,7 +10,6 @@ int main()
 	std::cout << ptr_str << std::endl;
 	std::cout << &ref_str << std::endl;
 
-
 	std::cout << str << std::endl;
 	std::cout << *ptr_str << std::endl;
 	std::cout << ref_str << std::endl;
