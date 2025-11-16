@@ -34,10 +34,7 @@ int main(int ac, char **av)
 	while (std::getline(fin, line)) 
 	{
 		if (!fin.eof())
-		{
 			line += "\n";
-			std::cout << "****\n";
-		}
 		fout << ft_replace(line, s1, s2);
 	}
 
