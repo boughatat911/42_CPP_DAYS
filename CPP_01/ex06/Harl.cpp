@@ -35,8 +35,9 @@ void Harl::complain( std::string level )
 		if (level == arr[i])
 		{
 			(this->*flag[i])();
-			this->level = i;
+			this->level = i + 1;
 			return ;
 		}
-	}	
+	}
+	this->level = -1;
 }
