@@ -15,4 +15,3 @@ Weapon::Weapon(std::string name)
 	this->type = name;
 }
 
-
