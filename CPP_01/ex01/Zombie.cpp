@@ -2,6 +2,8 @@
 
 Zombie*	zombieHorde( int N, std::string name)
 {
+	if (N < 0)
+		return new Zombie[0];
 	Zombie *z = new Zombie[N];
 	int i = 0;
 

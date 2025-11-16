@@ -8,8 +8,6 @@ std::string ft_replace(std::string line, const std::string& s1, const std::strin
 	size_t i = 0;
 	size_t found;
 	std::string res;
-	
-	std::cout << (found = line.find(s1, i)) << std::endl;
 
 	while ((found = line.find(s1, i)) != std::string::npos)
 	{
