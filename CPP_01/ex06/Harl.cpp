@@ -23,18 +23,12 @@ void Harl::error( void )
 void Harl::complain( std::string level )
 {
 	std::string arr[] = {"DEBUG", "INFO", "WARNING", "ERROR"};
-	void (Harl::*flag[])() = {
-		&Harl::debug,
-		&Harl::info,
-		&Harl::warning,
-		&Harl::error
-	};
-	
+
 	for (int i = 0; i < 4; i++)
 	{
 		if (level == arr[i])
 		{
-			this->level = i + 1;
+			this->level = i;
 			return ;
 		}
 	}

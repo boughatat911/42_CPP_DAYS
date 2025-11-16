@@ -17,16 +17,12 @@ int main(int ac, char **av)
 	{
 		case 0:
 			obj.debug();
-			// ra dir
 		case 1:
 			obj.info();
-			// ra dir
 			case 2:
 			obj.warning();
-			// ra dir
 		case 3:
 			obj.error();
-			// ra dir
 			break;
 		default:
 			std::cout << "[ Probably complaining about insignificant problems ]" << std::endl;
