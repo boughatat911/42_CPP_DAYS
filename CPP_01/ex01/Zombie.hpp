@@ -5,14 +5,15 @@
 
 class Zombie
 {
-    private:
-        std::string name;
+	private:
+		std::string name;
 
-    public:
-        ~Zombie();
-        void set_Name(std::string name);
-        void announce(void);
+	public:
+		~Zombie();
+		void set_Name(std::string name);
+		void announce(void);
 };
 
-    Zombie* zombieHorde( int N, std::string name );
+	Zombie* zombieHorde( int N, std::string name );
+
 #endif
