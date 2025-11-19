@@ -1,0 +1,2 @@
+static_cast
+float → fixed, float * 256 = fixed
