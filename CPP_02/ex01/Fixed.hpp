@@ -47,12 +47,8 @@ public:
 	Fixed(float f);
 
 	// Converters
-	float toFloat(void) const;
-	int toInt(void) const;
-
-	// Getters/Setters (required in Ex00, so keep them)
-	int getRawBits(void) const;
-	void setRawBits(int const raw);
+	float	toFloat(void) const;
+	int		toInt(void) const;
 };
 
 // Free function: must be outside the class

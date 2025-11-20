@@ -11,6 +11,7 @@ class Fixed
 		static const int bit;
 
 	public:
+		// Orthodox Canonical Form
 		Fixed();
 		Fixed(const Fixed &other);
 		Fixed &operator=(const Fixed &other);

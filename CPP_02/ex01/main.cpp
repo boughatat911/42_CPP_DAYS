@@ -1,6 +1,8 @@
 #include "Fixed.hpp"
 #include <iostream>
 
+// note : 3lach output dyali mkhtalf 3la dyal subject
+
 int main( void )
 {
 	Fixed a;
@@ -20,3 +22,21 @@ int main( void )
 	std::cout << "d is " << d.toInt() << " as integer" << std::endl;
 	return 0;
 }
+
+
+
+
+
+
+// Float constructor called
+// Copy assignment operator called
+// Destructor called
+
+
+
+
+
+// Copy assignment operator called
+// Float constructor called
+// Copy assignment operator called
+// Destructor called
