@@ -48,7 +48,7 @@ public:
 
 	// Converters
 	float	toFloat(void) const;
-	int		toInt(void) const;
+	int		 toInt(void) const;
 };
 
 // Free function: must be outside the class
