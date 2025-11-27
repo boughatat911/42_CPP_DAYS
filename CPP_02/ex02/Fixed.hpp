@@ -34,13 +34,24 @@ public:
     Fixed operator++(int);  // post-increment
     Fixed &operator--();    // pre-decrement
     Fixed operator--(int);  // post-decrement
-	// Fixed(const int i);
-	// Fixed(float f);4
+	
+	// Constructors from int and float
+	Fixed(const int i);
+	Fixed(const float f);
 
 	// Converters
-	// float	toFloat(void) const;
-	// int		 toInt(void) const;
+	float	toFloat(void) const;
+	int		toInt(void) const;
+
+	// Static member functions
+	static Fixed& min(Fixed& a, Fixed& b);
+	static const Fixed& min(const Fixed& a, const Fixed& b);
+	static Fixed& max(Fixed& a, Fixed& b);
+	static const Fixed& max(const Fixed& a, const Fixed& b);
 };
+
+// Overload of the insertion operator
+std::ostream& operator<<(std::ostream& os, const Fixed& fixed);
 
 
 #endif
