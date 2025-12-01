@@ -139,22 +139,22 @@ float Fixed::toFloat(void) const
 }
 
 // toInt: Converts the fixed-point value to an integer by shifting right by 'bit' positions (truncates fractional part)
-int Fixed::toInt(void) const
-{
-	return this->fixed_point >> bit;
-}
+// int Fixed::toInt(void) const
+// {
+// 	return this->fixed_point >> bit;
+// }
 
-// min (non-const): Returns a reference to the smaller of two Fixed objects (non-const version)
-Fixed& Fixed::min(Fixed& a, Fixed& b)
-{
-	return (a < b) ? a : b;
-}
+// // min (non-const): Returns a reference to the smaller of two Fixed objects (non-const version)
+// Fixed& Fixed::min(Fixed& a, Fixed& b)
+// {
+// 	return (a < b) ? a : b;
+// }
 
-// min (const): Returns a reference to the smaller of two Fixed objects (const version)
-const Fixed& Fixed::min(const Fixed& a, const Fixed& b)
-{
-	return (a < b) ? a : b;
-}
+// // min (const): Returns a reference to the smaller of two Fixed objects (const version)
+// const Fixed& Fixed::min(const Fixed& a, const Fixed& b)
+// {
+// 	return (a < b) ? a : b;
+// }
 
 // max (non-const): Returns a reference to the larger of two Fixed objects (non-const version)
 Fixed& Fixed::max(Fixed& a, Fixed& b)

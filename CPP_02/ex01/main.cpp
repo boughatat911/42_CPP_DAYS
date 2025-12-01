@@ -22,21 +22,3 @@ int main( void )
 	std::cout << "d is " << d.toInt() << " as integer" << std::endl;
 	return 0;
 }
-
-
-
-
-
-
-// Float constructor called
-// Copy assignment operator called
-// Destructor called
-
-
-
-
-
-// Copy assignment operator called
-// Float constructor called
-// Copy assignment operator called
-// Destructor called
