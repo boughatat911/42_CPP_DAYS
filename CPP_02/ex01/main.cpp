@@ -1,8 +1,6 @@
 #include "Fixed.hpp"
 #include <iostream>
 
-// note : 3lach output dyali mkhtalf 3la dyal subject
-
 int main( void )
 {
 	Fixed a;

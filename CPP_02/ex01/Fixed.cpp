@@ -38,7 +38,6 @@ Fixed::~Fixed()
 
 float Fixed::toFloat( void ) const
 {
-	std::cout << fixed_point << "|" <<  (float)(1 << bit)<< std::endl;
 	return fixed_point / (float)(1 << bit);
 }
 
