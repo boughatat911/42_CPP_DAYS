@@ -3,15 +3,15 @@
 
 
 
-
-class ClapTrap
-{
-private:
-	/* data */
-public:
-	ClapTrap(/* args */);
-	~ClapTrap();
-};
+#include <iostream>
+// class ClapTrap
+// {
+// private:
+// 	/* data */
+// public:
+// 	ClapTrap(/* args */);
+// 	~ClapTrap();
+// };
 
 
 
@@ -20,7 +20,9 @@ class ClapTrap {
 
 
 	public:
-
+	void attack(const std::string& target);
+	void takeDamage(unsigned int amount);
+	void beRepaired(unsigned int amount);
 };
 
 
