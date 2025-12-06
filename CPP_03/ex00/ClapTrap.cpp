@@ -1,6 +1,6 @@
 #include "ClapTrap.hpp"
-#include <algorithm>
 
+					// add name("") ******************
 ClapTrap::ClapTrap():Hit_points(10),Energy_points(10),Attack_damage(0)
 {
 	// std::cout << "Default constructor called" << std::endl;
@@ -15,7 +15,7 @@ ClapTrap::ClapTrap(const ClapTrap &other):
 	name(other.name), Hit_points(other.Hit_points), Energy_points(other.Energy_points), 
 	Attack_damage(other.Attack_damage)
 {
-	    // std::cout << "copy constructor called" << std::endl;
+	std::cout << "copy constructor called" << std::endl;
 }
 
 ClapTrap &ClapTrap::operator=(const ClapTrap &other)
@@ -26,7 +26,7 @@ ClapTrap &ClapTrap::operator=(const ClapTrap &other)
 	Hit_points = other.Hit_points;
 	Energy_points = other.Energy_points;
 	Attack_damage = other.Attack_damage;
-	// std::cout << "Copy assignment called" << std::endl;
+	std::cout << "Copy assignment called" << std::endl;
 	return (*this);
 }
 
@@ -50,8 +50,6 @@ void ClapTrap::attack(const std::string& target)
 
 	this->Energy_points--;
 	std::cout << "ClapTrap " << name << " attacks " << target << " causing " << this->Attack_damage << " points of damage!"<< std::endl;
-	
-	return ;
 }
 
 void ClapTrap::takeDamage(unsigned int amount)
@@ -63,7 +61,6 @@ void ClapTrap::takeDamage(unsigned int amount)
 		Hit_points -= amount;
 	if (Hit_points == 0)
 		std::cout << "ClapTrap " << name << " is dead" << std::endl;
-	return ;
 }
 
 
@@ -83,5 +80,4 @@ void ClapTrap::beRepaired(unsigned int amount)
 	this->Energy_points--;
 	Hit_points += amount;
 	std::cout << "ClapTrap " << name <<  " is repaired by " << amount << " points! Now has " << Hit_points << " hit points" << std::endl;
-	return ;
 }
