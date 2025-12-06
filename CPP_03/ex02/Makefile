@@ -1,4 +1,4 @@
-NAME = Serena
+NAME = FragTrap
 
 CC = c++
 
@@ -13,7 +13,7 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	$(CC) $(OBJ) -o $(NAME)
 
-%.o: %.cpp ClapTrap.hpp
+%.o: %.cpp ClapTrap.hpp ScavTrap.hpp FragTrap.hpp
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

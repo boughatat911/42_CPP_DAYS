@@ -1,4 +1,4 @@
-NAME = Aaaaand
+NAME = ClapTrap
 
 CC = c++
 
