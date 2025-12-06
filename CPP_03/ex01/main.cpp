@@ -5,27 +5,26 @@
 
 int main()
 {
-    std::cout << "\n--- ClapTrap tests ---\n";
-    ClapTrap c("clappy");
+    ClapTrap obj_1("clappy");
 
-    c.attack("enemy");
-    c.takeDamage(5);
-    c.beRepaired(3);
-    c.takeDamage(50);    // kill it
-    c.attack("enemy");    // should say dead
-    c.beRepaired(10);     // should say dead
+    obj_1.attack("enemy");
+    obj_1.takeDamage(5);
+    obj_1.beRepaired(3);
+    obj_1.takeDamage(50);    // kill it
+    obj_1.attack("enemy");    // should say dead
+    obj_1.beRepaired(10);     // should say dead
 
     std::cout << "\n--- ScavTrap tests ---\n";
-    ScavTrap s("serena");
+    ScavTrap obj_2("serena");
 
-    s.attack("enemy");    // ScavTrap attack message
-    s.takeDamage(20);
-    s.beRepaired(10);
-    s.guardGate();        // special ability
+    obj_2.attack("enemy");    // ScavTrap attack message
+    obj_2.takeDamage(20);
+    obj_2.beRepaired(10);
+    obj_2.guardGate();        // special ability
 
-    s.takeDamage(200);    // kill it
-    s.attack("enemy");    // should say dead
-    s.beRepaired(10);     // should say dead
+    obj_2.takeDamage(200);    // kill it
+    obj_2.attack("enemy");    // should say dead
+    obj_2.beRepaired(10);     // should say dead
 
     return 0;
 }

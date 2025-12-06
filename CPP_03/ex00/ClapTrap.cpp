@@ -1,21 +1,20 @@
 #include "ClapTrap.hpp"
 
-					// add name("") ******************
 ClapTrap::ClapTrap():Hit_points(10),Energy_points(10),Attack_damage(0)
 {
-	// std::cout << "Default constructor called" << std::endl;
+	std::cout << "Default constructor called" << std::endl;
 }
 
 ClapTrap::ClapTrap(const std::string &name): name(name),Hit_points(10),Energy_points(10),Attack_damage(0)
 {
-	//  std::cout << "name";
+	std::cout << "ClapTrap " << name << " constructed" << std::endl;
 }
 
 ClapTrap::ClapTrap(const ClapTrap &other): 
 	name(other.name), Hit_points(other.Hit_points), Energy_points(other.Energy_points), 
 	Attack_damage(other.Attack_damage)
 {
-	std::cout << "copy constructor called" << std::endl;
+	std::cout << "ClapTrap copy constructor called" << std::endl;
 }
 
 ClapTrap &ClapTrap::operator=(const ClapTrap &other)
@@ -26,13 +25,13 @@ ClapTrap &ClapTrap::operator=(const ClapTrap &other)
 	Hit_points = other.Hit_points;
 	Energy_points = other.Energy_points;
 	Attack_damage = other.Attack_damage;
-	std::cout << "Copy assignment called" << std::endl;
+	std::cout << "ClapTrap Copy assignment called" << std::endl;
 	return (*this);
 }
 
 ClapTrap::~ClapTrap()
 {
-	std::cout << "destructor called" << std::endl;
+	std::cout << "ClapTrap destructor called" << std::endl;
 }
 
 
@@ -60,7 +59,7 @@ void ClapTrap::takeDamage(unsigned int amount)
 	else
 		Hit_points -= amount;
 	if (Hit_points == 0)
-		std::cout << "ClapTrap " << name << " is dead" << std::endl;
+		std::cout << "ClapTrap " << name << " is dead!" << std::endl;
 }
 
 
