@@ -6,7 +6,7 @@ ClapTrap::ClapTrap():Hit_points(10),Energy_points(10),Attack_damage(0)
 	// std::cout << "Default constructor called" << std::endl;
 }
 
-ClapTrap::ClapTrap(std::string name): name(name),Hit_points(10),Energy_points(10),Attack_damage(0)
+ClapTrap::ClapTrap(const std::string &name): name(name),Hit_points(10),Energy_points(10),Attack_damage(0)
 {
 	//  std::cout << "name";
 }
@@ -22,7 +22,7 @@ ClapTrap &ClapTrap::operator=(const ClapTrap &other)
 {
 	if (this == &other)
 		return *this;
-		name = other.name;
+	name = other.name;
 	Hit_points = other.Hit_points;
 	Energy_points = other.Energy_points;
 	Attack_damage = other.Attack_damage;
@@ -32,30 +32,38 @@ ClapTrap &ClapTrap::operator=(const ClapTrap &other)
 
 ClapTrap::~ClapTrap()
 {
-	// std::cout << "Copy destructor called" << std::endl;
+	std::cout << "destructor called" << std::endl;
 }
 
 
 void ClapTrap::attack(const std::string& target)
 {
 	if (this->Hit_points <= 0)
-		std::cout << "ClapTrap " << name << " is dead and can't attack" << std::endl;
-	if (this->Energy_points <= 0)
-		std::cout << "ClapTrap " << name << " has no energy to attack" << std::endl;
-	if (this->Hit_points > 0)
 	{
-		this->Energy_points--;
-		std::cout << "ClapTrap " << name << " attacks " << target << " causing " << this->Attack_damage << " points of damage!"<< std::endl;
+		std::cout << "ClapTrap " << name << " is dead and can't attack" << std::endl;
+		return ;
 	}
+	if (this->Energy_points <= 0){
+		std::cout << "ClapTrap " << name << " has no energy to attack" << std::endl;
+		return ;
+	}
+
+	this->Energy_points--;
+	std::cout << "ClapTrap " << name << " attacks " << target << " causing " << this->Attack_damage << " points of damage!"<< std::endl;
+	
 	return ;
 }
 
 void ClapTrap::takeDamage(unsigned int amount)
 {
 	std::cout << "ClapTrap " << name << " takes " << amount << " points of damage!" << std::endl;
-	Hit_points = max(0, Hit_points - amount);
+	if (amount >= Hit_points)
+		Hit_points = 0;
+	else
+		Hit_points -= amount;
 	if (Hit_points == 0)
 		std::cout << "ClapTrap " << name << " is dead" << std::endl;
+	return ;
 }
 
 
@@ -74,6 +82,6 @@ void ClapTrap::beRepaired(unsigned int amount)
 	
 	this->Energy_points--;
 	Hit_points += amount;
-	std::cout << "ClapTrap " << name <<  is repaired by <amount> points! Now has <Hit_points> hit points;
+	std::cout << "ClapTrap " << name <<  " is repaired by " << amount << " points! Now has " << Hit_points << " hit points" << std::endl;
 	return ;
 }

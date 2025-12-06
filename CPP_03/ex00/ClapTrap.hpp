@@ -12,14 +12,10 @@ class ClapTrap {
 
 	public:
 		ClapTrap();
-		ClapTrap(std::string name);
+		ClapTrap(const std::string &name);
 		ClapTrap(const ClapTrap &other);
 		ClapTrap &operator=(const ClapTrap &other);
 		~ClapTrap();
-		// std::string		name;
-		// unsigned int	Hit_points;
-		// unsigned int	Energy_points;
-		// unsigned int	Attack_damage;
 		void attack(const std::string& target);
 		void takeDamage(unsigned int amount);
 		void beRepaired(unsigned int amount);
