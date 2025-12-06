@@ -1,63 +1,26 @@
 
 #include "ClapTrap.hpp"
 #include "ScavTrap.hpp"
+#include "FragTrap.hpp"
 #include <iostream>
 
 int main()
 {
-    std::cout << "\n--- ClapTrap tests ---\n";
-    ClapTrap c("clappy");
+    FragTrap obj("fraggy");
 
-    c.attack("enemy");
-    c.takeDamage(5);
-    c.beRepaired(3);
-    c.takeDamage(50);    // kill it
-    c.attack("enemy");    // should say dead
-    c.beRepaired(10);     // should say dead
-
-    std::cout << "\n--- ScavTrap tests ---\n";
-    ScavTrap s("serena");
-
-    s.attack("enemy");    // ScavTrap attack message
-    s.takeDamage(20);
-    s.beRepaired(10);
-    s.guardGate();        // special ability
-
-    s.takeDamage(200);    // kill it
-    s.attack("enemy");    // should say dead
-    s.beRepaired(10);     // should say dead
-
+    obj.attack("enemy");
+    obj.takeDamage(5);
+    obj.beRepaired(3);
+    obj.takeDamage(50);      // kill it and should say dead
+    obj.attack("enemy");    // should say dead
+    obj.beRepaired(10);     // should say dead
+    obj.highFivesGuys();    // special ability
+    // obj.takeDamage(200);    // kill it
+    // obj.attack("enemy");    // should say dead
+    // obj.beRepaired(10);     // should say dead
+    // obj.highFivesGuys();    // special ability
     return 0;
 }
-
-// int main() {
-
-//     std::cout << "\n=== TEST 1: ClapTrap basic tests ===\n";
-//     ClapTrap c1("clappy");
-//     c1.attack("dummy");
-//     c1.takeDamage(5);
-//     c1.beRepaired(3);
-//     // add: test dead states
-//     // add: test energy depletion
-
-//     std::cout << "\n=== TEST 2: ScavTrap basic construction ===\n";
-//     ScavTrap s1("serena");
-//     // test HP=100, Energy=50, AD=20 by attacking, taking damage, repairing
-
-//     std::cout << "\n=== TEST 3: ScavTrap attack() override ===\n";
-//     // call s1.attack("enemy")
-//     // verify different message than ClapTrap
-
-//     std::cout << "\n=== TEST 4: guardGate() ===\n";
-//     s1.guardGate();       // must print special gate-keeper mode
-
-//     std::cout << "\n=== TEST 5: ScavTrap energy depletion ===\n";
-//     for (int i = 0; i < 55; i++) {
-//         std::cout << "--- attack attempt " << i + 1 << " ---\n";
-//         s1.attack("dummy");
-//     }
-//     // after ~50 attacks: expect "no energy to attack"
-
 //     std::cout << "\n=== TEST 6: Construction chaining ===\n";
 //     {
 //         ScavTrap s2("chain");

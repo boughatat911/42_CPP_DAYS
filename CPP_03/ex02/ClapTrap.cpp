@@ -8,7 +8,7 @@ ClapTrap::ClapTrap():Hit_points(10),Energy_points(10),Attack_damage(0)
 
 ClapTrap::ClapTrap(const std::string &name): name(name),Hit_points(10),Energy_points(10),Attack_damage(0)
 {
-	//  std::cout << "name";
+	std::cout << "ClapTrap default constructor called" << std::endl;
 }
 
 ClapTrap::ClapTrap(const ClapTrap &other): 
@@ -22,10 +22,7 @@ ClapTrap &ClapTrap::operator=(const ClapTrap &other)
 {
 	if (this == &other)
 		return *this;
-	name = other.name;
-	Hit_points = other.Hit_points;
-	Energy_points = other.Energy_points;
-	Attack_damage = other.Attack_damage;
+	ClapTrap::operator=(other);
 	std::cout << "ClapTrap Copy assignment called" << std::endl;
 	return (*this);
 }
