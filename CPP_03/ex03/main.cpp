@@ -7,6 +7,7 @@
 int main()
 {
    DiamondTrap obj("test");
+   obj.whoAmI();
     return 0;
 }
 //     std::cout << "\n=== TEST 6: Construction chaining ===\n";

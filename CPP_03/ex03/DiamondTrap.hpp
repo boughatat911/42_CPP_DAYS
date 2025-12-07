@@ -16,6 +16,7 @@ class DiamondTrap : public ScavTrap, public FragTrap {
 		~DiamondTrap();
 		
 		void whoAmI();
+		using ScavTrap::attack;  // Resolve ambiguity - use ScavTrap's attack
 		
 };
 #endif
