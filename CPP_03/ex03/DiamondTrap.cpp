@@ -19,7 +19,7 @@ DiamondTrap::DiamondTrap(const std::string &n)
     std::cout << "DiamondTrap " << name << " constructed" << std::endl;
 }
 
-DiamondTrap::DiamondTrap(const DiamondTrap &other) : ClapTrap(other), FragTrap(other), ScavTrap(other)
+DiamondTrap::DiamondTrap(const DiamondTrap &other) : ClapTrap(other), ScavTrap(other), FragTrap(other)
 {
     name = other.name;
     std::cout << "DiamondTrap Copy constructor called" << std::endl;  
