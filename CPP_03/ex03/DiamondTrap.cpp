@@ -1,13 +1,27 @@
 #include "DiamondTrap.hpp"
 
-DiamondTrap::DiamondTrap(): FragTrap(), ScavTrap()
+DiamondTrap::DiamondTrap()
 {
-    name = "default";
-    std::cout << "DiamondTrap Default constructor called" << std::endl;
+	name = "empty";
+
+	Hit_points = 100;
+	Energy_points = 50;
+	Attack_damage = 30;
+
+	std::cout << "DiamondTrap Default constructor called" << std::endl;
 }
 
-DiamondTrap::DiamondTrap(const std::string &name): FragTrap(name), ScavTrap(name)
+DiamondTrap::DiamondTrap(const std::string &n)
+  : ClapTrap(n + "_clap_name"), ScavTrap(n), FragTrap(n)
 {
-    this->name = name;
-    std::cout << "DiamondTrap " << this->name << " constructed" << std::endl;
+    name = n;
+    Hit_points = 100;
+    Energy_points = 50;
+    Attack_damage = 30;
+    std::cout << "DiamondTrap " << name << " constructed" << std::endl;
+}
+
+DiamondTrap::DiamondTrap(const DiamondTrap &other) : ClapTrap(other.name + "_clap_name"), FragTrap() , ScavTrap()
+{
+    std::cout <<"DiamondTrap Copy constractor called " << this->name << std::endl;  
 }

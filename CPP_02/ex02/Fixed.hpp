@@ -1,6 +1,6 @@
 #ifndef FIXED_HPP
 # define FIXED_HPP
-
+#include <math.h>
 #include <iostream>
 
 class Fixed {

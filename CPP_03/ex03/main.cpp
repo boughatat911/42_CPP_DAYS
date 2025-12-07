@@ -3,22 +3,10 @@
 #include "ScavTrap.hpp"
 #include "FragTrap.hpp"
 #include <iostream>
-
+#include "DiamondTrap.hpp"
 int main()
 {
-    FragTrap obj("fraggy");
-
-    obj.attack("enemy");
-    obj.takeDamage(5);
-    obj.beRepaired(3);
-    obj.takeDamage(50);      // kill it and should say dead
-    obj.attack("enemy");    // should say dead
-    obj.beRepaired(10);     // should say dead
-    obj.highFivesGuys();    // special ability
-    // obj.takeDamage(200);    // kill it
-    // obj.attack("enemy");    // should say dead
-    // obj.beRepaired(10);     // should say dead
-    // obj.highFivesGuys();    // special ability
+   DiamondTrap obj("test");
     return 0;
 }
 //     std::cout << "\n=== TEST 6: Construction chaining ===\n";
