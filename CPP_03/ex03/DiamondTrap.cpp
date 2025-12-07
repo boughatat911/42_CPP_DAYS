@@ -25,3 +25,5 @@ DiamondTrap::DiamondTrap(const DiamondTrap &other) : ClapTrap(other.name + "_cla
 {
     std::cout <<"DiamondTrap Copy constractor called " << this->name << std::endl;  
 }
+
+
