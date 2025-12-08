@@ -24,9 +24,9 @@ DiamondTrap::DiamondTrap(const std::string &n)
 DiamondTrap::DiamondTrap(const DiamondTrap &other)
 	: ClapTrap(other), ScavTrap(other), FragTrap(other), name(other.name)
 {
-	this->ScavTrap::Hit_points = other.ScavTrap::Hit_points;
-	this->ScavTrap::Energy_points = other.ScavTrap::Energy_points;
-	this->ScavTrap::Attack_damage = other.ScavTrap::Attack_damage;
+	this->Hit_points = other.Hit_points;
+	this->Energy_points = other.Energy_points;
+	this->Attack_damage = other.Attack_damage;
 
 	std::cout << "DiamondTrap copy constructor called for " << this->name << std::endl;
 }
