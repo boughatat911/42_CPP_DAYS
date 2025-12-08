@@ -11,7 +11,7 @@ OBJ = $(SRC:.cpp=.o)
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CC) $(OBJ) -o $(NAME)
+	$(CC) $(OBJ) $(CFLAGS) -o $(NAME)
 
 %.o: %.cpp ClapTrap.hpp ScavTrap.hpp FragTrap.hpp
 	$(CC) $(CFLAGS) -c $< -o $@

@@ -8,7 +8,7 @@ ScavTrap::ScavTrap(): ClapTrap()
 	std::cout << "ScavTrap Default constructor called" << std::endl;
 }
 
-ScavTrap::ScavTrap(const std::string &name): ClapTrap(name)
+ScavTrap::ScavTrap(const std::string &n): ClapTrap(n)
 {
     Hit_points = 100;
     Energy_points = 50;
