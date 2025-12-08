@@ -10,13 +10,14 @@ class DiamondTrap : public ScavTrap, public FragTrap {
 		std::string name; // DiamondTrap own name
 	public:
 		DiamondTrap();
+		int i;
 		DiamondTrap(const std::string &name);
 		DiamondTrap(const DiamondTrap &other);
 		DiamondTrap &operator=(const DiamondTrap &other);
 		~DiamondTrap();
 		
 		void whoAmI();
-		using ScavTrap::attack;  // Resolve ambiguity - use ScavTrap's attack
+
 		
 };
 #endif

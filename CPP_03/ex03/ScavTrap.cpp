@@ -8,16 +8,19 @@ ScavTrap::ScavTrap(): ClapTrap()
 	std::cout << "ScavTrap Default constructor called" << std::endl;
 }
 
-ScavTrap::ScavTrap(const std::string &name): ClapTrap(name)
+ScavTrap::ScavTrap(const std::string &n): ClapTrap(n)
 {
     Hit_points = 100;
     Energy_points = 50;
     Attack_damage = 20;
-    std::cout << "ScavTrap " << this->name << " constructed" << std::endl;
+    std::cout << "ScavTrap Copy constructor " << this->name << " constructed" << std::endl;
 }
 
 ScavTrap::ScavTrap(const ScavTrap &other): ClapTrap(other)
 {
+	// name = other.name;
+	// Hit_points = other.Hit_points;
+	// Attack_damage = other.Attack_damage
 	std::cout << "ScavTrap copy constructor called" << std::endl;
 }
 

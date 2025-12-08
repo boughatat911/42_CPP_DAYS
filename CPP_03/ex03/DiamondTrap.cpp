@@ -1,40 +1,57 @@
 #include "DiamondTrap.hpp"
 
-DiamondTrap::DiamondTrap() : ClapTrap("empty_clap_name"), ScavTrap(), FragTrap()
+DiamondTrap::DiamondTrap()
+	: ClapTrap(), ScavTrap(), FragTrap()
 {
-	name = "empty";
-	Hit_points = 100;
-	Energy_points = 50;
-	Attack_damage = 30;
+	name  = "empty";
+	// set DiamondTrap final stats (as required by subject)
+	this->ScavTrap::Hit_points = 100;
+	this->ScavTrap::Energy_points = 50;
+	this->ScavTrap::Attack_damage = 30;
+
 	std::cout << "DiamondTrap Default constructor called" << std::endl;
 }
 
 DiamondTrap::DiamondTrap(const std::string &n)
-  : ClapTrap(n + "_clap_name"), ScavTrap(n), FragTrap(n)
+	: ClapTrap(n + "_clap_name"), ScavTrap(n), FragTrap(n), name(n)
 {
-    name = n;
-    Hit_points = 100;
-    Energy_points = 50;
-    Attack_damage = 30;
-    std::cout << "DiamondTrap " << name << " constructed" << std::endl;
+	// disambiguate and set the final stats expected for DiamondTrap
+	this->ScavTrap::Hit_points = 100;
+	this->ScavTrap::Energy_points = 50;
+	this->ScavTrap::Attack_damage = 30;
+
+	std::cout << "DiamondTrap Copy constructor " << this->name << " constructed" << std::endl;
 }
 
-DiamondTrap::DiamondTrap(const DiamondTrap &other) : ClapTrap(other), ScavTrap(other), FragTrap(other)
+DiamondTrap::DiamondTrap(const DiamondTrap &other)
+	: ClapTrap(other), ScavTrap(other), FragTrap(other), name(other.name)
 {
-    name = other.name;
-    std::cout << "DiamondTrap Copy constructor called" << std::endl;  
+	// copy the "final" stats from the ScavTrap branch (disambiguated)
+	this->ScavTrap::Hit_points = other.ScavTrap::Hit_points;
+	this->ScavTrap::Energy_points = other.ScavTrap::Energy_points;
+	this->ScavTrap::Attack_damage = other.ScavTrap::Attack_damage;
+
+	std::cout << "DiamondTrap copy constructor called for " << this->name << std::endl;
 }
 
 DiamondTrap &DiamondTrap::operator=(const DiamondTrap &other)
 {
 	if (this == &other)
 		return *this;
+
+	// copy base once (avoid double-copying ClapTrap through multiple base operator=)
 	ClapTrap::operator=(other);
-	FragTrap::operator=(other);
-	ScavTrap::operator=(other);
-	name = other.name;
-	std::cout << "DiamondTrap Copy assignment called" << std::endl;
-	return (*this);
+
+	// copy DiamondTrap own fields
+	this->name = other.name;
+
+	// disambiguate and copy the chosen branch stats
+	this->ScavTrap::Hit_points = other.ScavTrap::Hit_points;
+	this->ScavTrap::Energy_points = other.ScavTrap::Energy_points;
+	this->ScavTrap::Attack_damage = other.ScavTrap::Attack_damage;
+
+	std::cout << "DiamondTrap copy assignment called for " << this->name << std::endl;
+	return *this;
 }
 
 DiamondTrap::~DiamondTrap()
@@ -44,5 +61,7 @@ DiamondTrap::~DiamondTrap()
 
 void DiamondTrap::whoAmI()
 {
-	std::cout << "DiamondTrap name: " << name << " ClapTrap name: " << ClapTrap::name << std::endl;
+	std::cout << "DiamondTrap name: " << this->name
+			<< " ClapTrap name: " << this->ClapTrap::name
+			<< std::endl;
 }

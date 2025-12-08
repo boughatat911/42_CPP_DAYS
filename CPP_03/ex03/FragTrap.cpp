@@ -8,12 +8,12 @@ FragTrap::FragTrap(): ClapTrap()
 	std::cout << "FragTrap Default constructor called" << std::endl;
 }
 
-FragTrap::FragTrap(const std::string &name): ClapTrap(name)
+FragTrap::FragTrap(const std::string &n): ClapTrap(n)
 {
     Hit_points = 100;
     Energy_points = 100;
     Attack_damage = 30;
-    std::cout << "FragTrap " << this->name << " constructed" << std::endl;
+    std::cout << "FragTrap Copy constructor " << this->name << " constructed" << std::endl;
 }
 
 FragTrap::FragTrap(const FragTrap &other): ClapTrap(other)
