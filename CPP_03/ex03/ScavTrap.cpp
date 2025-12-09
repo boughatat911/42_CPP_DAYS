@@ -18,9 +18,9 @@ ScavTrap::ScavTrap(const std::string &n): ClapTrap(n)
 
 ScavTrap::ScavTrap(const ScavTrap &other): ClapTrap(other)
 {
-	// name = other.name;
-	// Hit_points = other.Hit_points;
-	// Attack_damage = other.Attack_damage
+	name = other.name;
+	Hit_points = other.Hit_points;
+	Attack_damage = other.Attack_damage;
 	std::cout << "ScavTrap copy constructor called" << std::endl;
 }
 

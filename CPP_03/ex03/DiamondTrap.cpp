@@ -33,19 +33,14 @@ DiamondTrap::DiamondTrap(const DiamondTrap &other)
 
 DiamondTrap &DiamondTrap::operator=(const DiamondTrap &other)
 {
-	if (this == &other)
-		return *this;
-
-	// copy base once (avoid double-copying ClapTrap through multiple base operator=)
-	ClapTrap::operator=(other);
-
-	// copy DiamondTrap own fields
-	this->name = other.name;
-
-	// disambiguate and copy the chosen branch stats
-	this->ScavTrap::Hit_points = other.ScavTrap::Hit_points;
-	this->ScavTrap::Energy_points = other.ScavTrap::Energy_points;
-	this->ScavTrap::Attack_damage = other.ScavTrap::Attack_damage;
+	if (this != &other)
+	{
+		ClapTrap::name = other.name + "_clap_name";
+		this->name = other.name;	
+		this->Hit_points = other.Hit_points;
+		this->Energy_points = other.Energy_points;
+		this->Attack_damage = other.Attack_damage;
+	}
 
 	std::cout << "DiamondTrap copy assignment called for " << this->name << std::endl;
 	return *this;

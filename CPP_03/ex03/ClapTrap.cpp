@@ -1,6 +1,5 @@
 #include "ClapTrap.hpp"
 
-
 ClapTrap::ClapTrap():Hit_points(10),Energy_points(10),Attack_damage(0)
 {
 	std::cout << "ClapTrap Default constructor called" << std::endl;
