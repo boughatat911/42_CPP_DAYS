@@ -15,7 +15,8 @@ class Animal {
 		~Animal();
 
 		const std::string &getType() const;
-		void makeSound() const;
+		virtual void makeSound() const = 0;
 };
 
 #endif
+
