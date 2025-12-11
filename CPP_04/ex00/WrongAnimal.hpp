@@ -11,7 +11,7 @@ class WrongAnimal {
 		WrongAnimal(const WrongAnimal& other);
 		WrongAnimal& operator=(const WrongAnimal& other);
 		void makeSound() const;
-		std::string getType() const;
+		const std::string& getType() const;
 		virtual ~WrongAnimal();
 };
 
