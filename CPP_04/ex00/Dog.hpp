@@ -9,8 +9,8 @@ class Dog : public Animal {
 		Dog(std::string type);
 		Dog(const Dog &other);
 		Dog &operator=(const Dog &other);
-		virtual ~Dog();
-		void makeSound() const;
+		 ~Dog();
+		void makeSound();
 };
 
 #endif

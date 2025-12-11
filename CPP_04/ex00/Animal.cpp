@@ -36,7 +36,7 @@ const std::string &Animal::getType() const
 	return this->type;
 }
 
-void Animal::makeSound() const
+void Animal::makeSound()
 {
 	std::cout << "Animal makes a sound" << std::endl;
 }

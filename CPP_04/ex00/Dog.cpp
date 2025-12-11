@@ -14,7 +14,6 @@ Dog::Dog(std::string type)
 
 Dog::Dog(const Dog &other) : Animal(other)
 {
-	*this = other;
 	std::cout << "Dog copy constructor called" << std::endl;
 }
 
@@ -32,7 +31,7 @@ Dog::~Dog()
 {
 	std::cout << "Dog destructor called" << std::endl;
 }
-void Dog::makeSound() const
+void Dog::makeSound()
 {
 	std::cout << "Dog sound!" << std::endl;
 }

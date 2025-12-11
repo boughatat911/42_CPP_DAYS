@@ -12,7 +12,5 @@ int main() {
 	obj_2.attack("target_2");
 	obj_2.takeDamage(5);
 	obj_2.beRepaired(3);
-
-
 	return 0;
 }
