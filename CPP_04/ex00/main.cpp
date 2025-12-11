@@ -56,22 +56,22 @@
 
 int main()
 {
-	// std::cout << "=== CORRECT POLYMORPHISM ===" << std::endl;
-	// {
-	// 	const Animal* meta = new Animal();
-	// 	const Animal* j = new Dog();
-	// 	const Animal* i = new Cat();
+	std::cout << "=== CORRECT POLYMORPHISM ===" << std::endl;
+	{
+		const Animal* meta = new Animal();
+		const Animal* j = new Dog();
+		const Animal* i = new Cat();
 
-	// 	std::cout << j->getType() << " " << std::endl;
-	// 	std::cout << i->getType() << " " << std::endl;
-	// 	i->makeSound(); //will output the cat sound!
-	// 	j->makeSound();
-	// 	meta->makeSound();
+		std::cout << j->getType() << " " << std::endl;
+		std::cout << i->getType() << " " << std::endl;
+		i->makeSound(); //will output the cat sound!
+		j->makeSound();
+		meta->makeSound();
 
-	// 	delete meta;
-	// 	delete j;
-	// 	delete i;
-	// }
+		delete meta;
+		delete j;
+		delete i;
+	}
 
 	std::cout << "\n=== WRONG (NO POLYMORPHISM) ===" << std::endl;
 	{
@@ -81,7 +81,7 @@ int main()
 		std::cout << wrongMeta->getType() << " " << std::endl;
 		std::cout << wrongCat->getType() << " " << std::endl;
 		wrongMeta->makeSound();
-		wrongCat->makeSound(); // This will call WrongAnimal::makeSound() not WrongCat::makeSound()
+		wrongCat->makeSound();
 
 		delete wrongMeta;
 		delete wrongCat;
