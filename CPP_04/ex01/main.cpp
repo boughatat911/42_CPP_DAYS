@@ -9,12 +9,16 @@
 
 int main()
 {
-	int x = 2;
+	int x = 4;
 	const Animal* arr[x];
+
+	// for dogs
 	for (int i = 0; i < x / 2; i++)
 		arr[i] = new Dog();
-	for (int i = x / 2; i < x; i++)
+	// for cats
+		for (int i = x / 2; i < x; i++)
 		arr[i] = new Cat();
+	// delete all
 	for (int i = 0; i < x; i++)
 		delete arr[i];
 	// std::cout << "=== CORRECT (with virtual) ===" << std::endl;
