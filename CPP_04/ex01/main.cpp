@@ -3,40 +3,50 @@
 #include "Cat.hpp"
 #include "WrongAnimal.hpp"
 #include "WrongCat.hpp"
+#include "Brain.hpp"
 #include <iostream>
+
 
 int main()
 {
-	std::cout << "=== CORRECT (with virtual) ===" << std::endl;
-	{
-		const Animal* meta = new Animal();
-		const Animal* j = new Dog();
-		const Animal* i = new Cat();
+	int x = 2;
+	const Animal* arr[x];
+	for (int i = 0; i < x / 2; i++)
+		arr[i] = new Dog();
+	for (int i = x / 2; i < x; i++)
+		arr[i] = new Cat();
+	for (int i = 0; i < x; i++)
+		delete arr[i];
+	// std::cout << "=== CORRECT (with virtual) ===" << std::endl;
+	// {
+	// 	const Animal* meta = new Animal();
+	// 	const Animal* j = new Dog();
+	// 	const Animal* i = new Cat();
 
-		std::cout << j->getType() << std::endl;
-		std::cout << i->getType() << std::endl;
-		i->makeSound();
-		j->makeSound();
-		meta->makeSound();
+	// 	std::cout << j->getType() << std::endl;
+	// 	std::cout << i->getType() << std::endl;
+	// 	i->makeSound();
+	// 	j->makeSound();
+	// 	meta->makeSound();
 
-		delete meta;
-		delete j;
-		delete i;
-	}
+	// 	delete meta;
+	// 	delete j;
+	// 	delete i;
+	// }
 
-	std::cout << "\n=== WRONG (Without virtual) ===" << std::endl;
-	{
-		const WrongAnimal* wrongMeta = new WrongAnimal();
-		const WrongAnimal* wrongCat = new WrongCat();
+	// std::cout << "\n=== WRONG (Without virtual) ===" << std::endl;
+	// {
+	// 	const WrongAnimal* wrongMeta = new WrongAnimal();
+	// 	const WrongAnimal* wrongCat = new WrongCat();
 
-		std::cout << wrongMeta->getType() << std::endl;
-		std::cout << wrongCat->getType() << std::endl;
-		wrongMeta->makeSound();
-		wrongCat->makeSound();
+	// 	std::cout << wrongMeta->getType() << std::endl;
+	// 	std::cout << wrongCat->getType() << std::endl;
+	// 	wrongMeta->makeSound();
+	// 	wrongCat->makeSound();
 
-		delete wrongMeta;
-		delete wrongCat;
-	}
+	// 	delete wrongMeta;
+	// 	delete wrongCat;
+	// }
 
 	return 0;
 }
