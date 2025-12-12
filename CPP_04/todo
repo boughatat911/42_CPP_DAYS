@@ -1,0 +1,17 @@
+deep copy
+shallow copy
+
+Brain* a = new Brain();
+Brain* b = a;   // shallow copy
+
+
+
+Brain* a = new Brain();
+Brain* b = new Brain(*a);   // deep copy
+
+| type        | chno kaycopy | result                            |
+| ----------- | ------------ | --------------------------------- |
+| **shallow** | pointer      | juj objects kayshare-oo nafs data |
+| **deep**    | data         | kol object 3ando data dyaloh      |
+| type        | copy method  | result                            |
+| ----------- | ------------ | --------------------------------- |
