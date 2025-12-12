@@ -6,12 +6,6 @@ Dog::Dog()
 	std::cout << "Dog default constructor called" << std::endl;
 }
 
-Dog::Dog(std::string type)
-{
-	this->type = type;
-	std::cout << "Dog parameterized constructor called" << std::endl;
-}
-
 Dog::Dog(const Dog &other) : Animal(other)
 {
 	std::cout << "Dog copy constructor called" << std::endl;

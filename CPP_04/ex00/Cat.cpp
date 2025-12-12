@@ -6,12 +6,6 @@ Cat::Cat()
 	std::cout << "Cat default constructor called" << std::endl;
 }
 
-Cat::Cat(std::string type)
-{
-	this->type = type;
-	std::cout << "Cat parameterized constructor called" << std::endl;
-}
-
 Cat::Cat(const Cat &other) : Animal(other)
 {
 	std::cout << "Cat copy constructor called" << std::endl;

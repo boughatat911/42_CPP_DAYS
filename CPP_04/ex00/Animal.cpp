@@ -5,12 +5,6 @@ Animal::Animal() : type("Animal_name")
 	std::cout << "Animal default constructor called" << std::endl;
 }
 
-Animal::Animal(const std::string &type)
-{
-	this->type = type;
-	std::cout << "Animal parameterized constructor called" << std::endl;
-}
-
 Animal::Animal(const Animal &other)
 {
 	this->type = other.type;
