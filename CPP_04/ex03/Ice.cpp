@@ -1,9 +1,8 @@
 #include "Ice.hpp"
 #include <iostream>
 
-Ice::Ice()
+Ice::Ice() : AMateria("ice")
 {
-	this->type = "ice";
 	//std::cout << "Ice default constructor called" << std::endl;
 }
 
@@ -30,4 +29,8 @@ void Ice::use(ICharacter& target)
 {
 	std::cout << "* shoots an ice bolt at " << target.getName() << " *" << std::endl;
 }
- 
+
+AMateria* Ice::clone() const
+{
+	return (new Ice(*this));
+}

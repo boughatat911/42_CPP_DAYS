@@ -10,6 +10,7 @@ class Ice : public AMateria
 		~Ice();
 		Ice(const Ice& other);
 		Ice& operator=(const Ice& other);
+
 		void use(ICharacter& target);
 		AMateria* clone() const;
 };
