@@ -65,44 +65,41 @@ void testCharacter() {
     // Test copy constructor (deep copy)
     Character clone(hero);
     clone.use(0, enemy); // Should work with copied materia
-	delete ice;  // Clean up dynamically allocated materia
-	delete cure;
-	// delete ice1;  // Clean up dynamically allocated materia
 }
 
-// void testMateriaSource() {
-//     std::cout << "\n===== Testing MateriaSource =====" << std::endl;
+void testMateriaSource() {
+    std::cout << "\n===== Testing MateriaSource =====" << std::endl;
     
-//     MateriaSource src;
-//     src.learnMateria(new Ice());  // Learn Ice (slot 0)
-//     src.learnMateria(new Cure()); // Learn Cure (slot 1)
-//     src.learnMateria(NULL);    // Should skip
+    MateriaSource src;
+    src.learnMateria(new Ice());  // Learn Ice (slot 0)
+    src.learnMateria(new Cure()); // Learn Cure (slot 1)
+    src.learnMateria(NULL);    // Should skip
 
-//     // Test createMateria()
-//     AMateria* ice = src.createMateria("ice");
-//     AMateria* cure = src.createMateria("cure");
-//     AMateria* unknown = src.createMateria("fire"); // NULL
+    // Test createMateria()
+    AMateria* ice = src.createMateria("ice");
+    AMateria* cure = src.createMateria("cure");
+    AMateria* unknown = src.createMateria("fire"); // NULL
 
-//     Character bob("Bob");
-//     if (ice) {
-//         bob.equip(ice);
-//         ice = NULL; // Now owned by bob
-//     }
-//     if (cure) {
-//         bob.equip(cure);
-//         cure = NULL; // Now owned by bob
-//     }
+    Character bob("Bob");
+    if (ice) {
+        bob.equip(ice);
+        ice = NULL; // Now owned by bob
+    }
+    if (cure) {
+        bob.equip(cure);
+        cure = NULL; // Now owned by bob
+    }
     
-//     Character target("Target");
-//     bob.use(0, target); // * shoots ice bolt at Target *
-//     delete unknown; // Safe (NULL)
-// }
+    Character target("Target");
+    bob.use(0, target); // * shoots ice bolt at Target *
+    delete unknown; // Safe (NULL)
+}
 
 int main() {
     std::cout << "===== Starting Tests =====" << std::endl;
     
     testCharacter();
-    // testMateriaSource();
+    testMateriaSource();
     //     IMateriaSource* src = new MateriaSource();
     //     src->learnMateria(new Ice());
     //     src->learnMateria(new Cure());
