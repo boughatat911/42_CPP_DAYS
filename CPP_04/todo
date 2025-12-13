@@ -19,3 +19,5 @@ Brain* b = new Brain(*a);   // deep copy
 ---------------------------------
 pure virtual, abstract class
 OVERRIDE
+INTERFACE in C++
+class concrete vs class abstract
