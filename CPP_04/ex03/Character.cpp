@@ -86,3 +86,10 @@ void Character::use(int idx, ICharacter& target)
 	if (idx >= 0 && idx < 4 && this->inventory[idx] != NULL)
 		this->inventory[idx]->use(target);
 }
+
+AMateria* Character::getMateria(int idx) const
+{
+	if (idx >= 0 && idx < 4)
+		return this->inventory[idx];
+	return NULL;
+}

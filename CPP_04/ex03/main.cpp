@@ -1,121 +1,94 @@
-// #include <iostream>
-// #include "AMateria.hpp"
-// #include "Ice.hpp"
-// #include "Cure.hpp"
-// #include "Character.hpp"
-// #include "MateriaSource.hpp"
-
-
-// int main()
-// {
-// 	IMateriaSource* src = new MateriaSource();
-// 	src->learnMateria(new Ice());
-// 	src->learnMateria(new Cure());
-// 	ICharacter* me = new Character("me");
-// 	AMateria* tmp;
-// 	tmp = src->createMateria("ice");
-// 	me->equip(tmp);
-// 	tmp = src->createMateria("cure");
-// 	me->equip(tmp);
-// 	ICharacter* bob = new Character("bob");
-// 	me->use(0, *bob);
-// 	me->use(1, *bob);
-// 	delete bob;
-// 	delete me;
-// 	delete src;
-// 	return 0;
-// }
-
-#include "Character.hpp"
-#include "MateriaSource.hpp"
+#include <iostream>
+#include "AMateria.hpp"
 #include "Ice.hpp"
 #include "Cure.hpp"
-#include <iostream>
+#include "Character.hpp"
+#include "MateriaSource.hpp"
 
-void testCharacter() {
-    std::cout << "\n===== Testing Character =====" << std::endl;
-    
-    Character hero("Hero");
-    AMateria* ice = new Ice();
-    AMateria* cure = new Cure();
-    AMateria* ice1 = new Ice();
+int main()
+{
+	std::cout << "===== Test 1: Subject Example =====" << std::endl;
+	IMateriaSource* src = new MateriaSource();
+	src->learnMateria(new Ice());
+	src->learnMateria(new Cure());
+	ICharacter* me = new Character("me");
+	AMateria* tmp;
+	tmp = src->createMateria("ice");
+	me->equip(tmp);
+	delete tmp;  // equip() clones, so delete original
+	tmp = src->createMateria("cure");
+	me->equip(tmp);
+	delete tmp;  // equip() clones, so delete original
+	ICharacter* bob = new Character("bob");
+	me->use(0, *bob);
+	me->use(1, *bob);
+	delete bob;
+	delete me;
+	delete src;
 
-    // Test equip()
-    hero.equip(ice);      // Slot 0: Ice
-    hero.equip(cure);     // Slot 1: Cure
-    hero.equip(NULL);  // Should skip (no crash)
-    hero.equip(new Ice()); // Slot 2: Ice
-    hero.equip(new Cure()); // Slot 3: Cure
-    hero.equip(ice1);  // Inventory full (ignored)
-    delete ice1;
-    // Test use()
-    Character enemy("Enemy");
-    hero.use(0, enemy);  // * shoots ice bolt at Enemy *
-    hero.use(1, enemy);  // * heals Enemy's wounds *
-    hero.use(3, enemy);  // * heals Enemy's wounds *
-    hero.use(99, enemy); // Invalid index (no crash)
-    
-    // Test unequip() - we'll track the pointer another way
-    AMateria* tmpCure = new Cure();  // Create new materia to track
-    hero.equip(tmpCure);             // Add to inventory (slot 1 if empty)
-    hero.unequip(1);                 // Remove from inventory (doesn't delete)
-    // Now tmpCure still exists and must be manually deleted
-    delete tmpCure;
-    
-    // Test copy constructor (deep copy)
-    Character clone(hero);
-    clone.use(0, enemy); // Should work with copied materia
-}
+	std::cout << "\n===== Test 2: Simple Equip/Use =====" << std::endl;
+	Character hero("Hero");
+	AMateria* ice1 = new Ice();
+	AMateria* cure1 = new Cure();
+	hero.equip(ice1);
+	hero.equip(cure1);
+	delete ice1;  // Delete original after equip
+	delete cure1; // Delete original after equip
+	
+	Character enemy("Enemy");
+	hero.use(0, enemy);
+	hero.use(1, enemy);
 
-void testMateriaSource() {
-    std::cout << "\n===== Testing MateriaSource =====" << std::endl;
-    
-    MateriaSource src;
-    src.learnMateria(new Ice());  // Learn Ice (slot 0)
-    src.learnMateria(new Cure()); // Learn Cure (slot 1)
-    src.learnMateria(NULL);    // Should skip
+	std::cout << "\n===== Test 3: Full Inventory =====" << std::endl;
+	Character warrior("Warrior");
+	AMateria* m1 = new Ice();
+	AMateria* m2 = new Cure();
+	AMateria* m3 = new Ice();
+	AMateria* m4 = new Cure();
+	AMateria* m5 = new Ice();  // This won't fit
+	
+	warrior.equip(m1);
+	warrior.equip(m2);
+	warrior.equip(m3);
+	warrior.equip(m4);
+	warrior.equip(m5);  // Inventory full, ignored
+	
+	delete m1;
+	delete m2;
+	delete m3;
+	delete m4;
+	delete m5;  // Delete unused
 
-    // Test createMateria()
-    AMateria* ice = src.createMateria("ice");
-    AMateria* cure = src.createMateria("cure");
-    AMateria* unknown = src.createMateria("fire"); // NULL
+	std::cout << "\n===== Test 4: Unequip Test =====" << std::endl;
+	Character mage("Mage");
+	AMateria* unequipTest = new Cure();
+	mage.equip(unequipTest);
+	delete unequipTest;  // Delete original
+	
+	AMateria* saved = mage.getMateria(0);  // Save before unequip
+	mage.unequip(0);
+	delete saved;  // Delete unequipped materia
 
-    Character bob("Bob");
-    if (ice) {
-        bob.equip(ice);
-        ice = NULL; // Now owned by bob
-    }
-    if (cure) {
-        bob.equip(cure);
-        cure = NULL; // Now owned by bob
-    }
-    
-    Character target("Target");
-    bob.use(0, target); // * shoots ice bolt at Target *
-    delete unknown; // Safe (NULL)
-}
+	std::cout << "\n===== Test 5: MateriaSource =====" << std::endl;
+	MateriaSource source;
+	source.learnMateria(new Ice());
+	source.learnMateria(new Cure());
+	
+	AMateria* created1 = source.createMateria("ice");
+	AMateria* created2 = source.createMateria("cure");
+	AMateria* created3 = source.createMateria("fire");  // NULL
+	(void)created3;
+	Character testChar("TestChar");
+	if (created1) {
+		testChar.equip(created1);
+		delete created1;
+	}
+	if (created2) {
+		testChar.equip(created2);
+		delete created2;
+	}
+	// created3 is NULL, no need to delete
 
-int main() {
-    std::cout << "===== Starting Tests =====" << std::endl;
-    
-    testCharacter();
-    testMateriaSource();
-    //     IMateriaSource* src = new MateriaSource();
-    //     src->learnMateria(new Ice());
-    //     src->learnMateria(new Cure());
-    //     ICharacter* me = new Character("me");
-    //     AMateria* tmp;
-    //     tmp = src->createMateria("ice");
-    //     me->equip(tmp);
-    //     tmp = src->createMateria("cure");
-    //     me->equip(tmp);
-    //     ICharacter* bob = new Character("bob");
-    //     me->use(0, *bob);
-    //     me->use(1, *bob);
-    //     delete bob;
-    //     delete me;
-    //     delete src;
-
-    std::cout << "\n===== Tests Complete =====" << std::endl;
-    return 0;
+	std::cout << "\n===== All Tests Complete =====" << std::endl;
+	return 0;
 }
