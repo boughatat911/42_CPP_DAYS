@@ -1,5 +1,4 @@
 #include "Ice.hpp"
-#include <iostream>
 
 Ice::Ice() : AMateria("ice")
 {
@@ -11,9 +10,8 @@ Ice::~Ice()
 	//std::cout << "Ice destructor called" << std::endl;
 }
 
-Ice::Ice(const Ice& other)
+Ice::Ice(const Ice& other) : AMateria(other)
 {
-	this->type = other.type;
 	//std::cout << "Ice copy constructor called" << std::endl;
 }
 

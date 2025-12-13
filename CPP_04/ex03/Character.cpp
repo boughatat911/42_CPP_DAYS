@@ -51,7 +51,7 @@ Character::~Character()
 	for (int i = 0; i < 4; i++)
 		delete this->inventory[i];
 }
-const std::string const & Character::getName() const
+std::string const & Character::getName() const
 {
     return name;
 }
@@ -64,7 +64,7 @@ void Character::equip(AMateria* m)
 	{
 		if (this->inventory[i] == NULL)
 		{
-			this->inventory[i] = m;
+			this->inventory[i] = m->clone();
 			// std::cout << "Equipped " << m->getType() << " to slot " << i << std::endl;
 			return;
 		}
