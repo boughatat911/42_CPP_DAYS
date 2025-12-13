@@ -18,7 +18,7 @@ class Character : public ICharacter
 		Character& operator=(const Character& other);
 		virtual ~Character();
 
-		virtual std::string const & getName() const;
+		const std::string const & getName() const;
 		void equip(AMateria* m);
 		void unequip(int idx);
 		void use(int idx, ICharacter& target);

@@ -35,15 +35,15 @@ Character& Character::operator=(const Character& other)
 		for(int i = 0; i < 4; i++)
 		{
 			delete this->inventory[i];
-			this->inventory[i] = NULL;
-		}
-		for (int i = 0; i < 4; i++)
-		{
+
 			if (other.inventory[i] != NULL)
-				this->inventory[i] = other.inventory[i]->clone();
+				this->inventory[i] = other.inventory[i]->clone(); // deep copy
+			else
+				this->inventory[i] = NULL;
 		}
 	}
-	return *this;
+	// std::cout << "character assignment operator called" << std::endl;
+	return (*this);
 }
 
 Character::~Character()
@@ -51,16 +51,15 @@ Character::~Character()
 	for (int i = 0; i < 4; i++)
 		delete this->inventory[i];
 }
-
-const std::string& Character::getName() const
+const std::string const & Character::getName() const
 {
     return name;
 }
 
 void Character::equip(AMateria* m)
 {
-	// if (m == NULL)
-	// 	return;
+	if (m == NULL)
+		return;
 	for (int i = 0; i < 4; i++)
 	{
 		if (this->inventory[i] == NULL)
@@ -85,7 +84,5 @@ void Character::unequip(int idx)
 void Character::use(int idx, ICharacter& target)
 {
 	if (idx >= 0 && idx < 4 && this->inventory[idx] != NULL)
-	{
 		this->inventory[idx]->use(target);
-	}
 }
