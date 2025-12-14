@@ -34,6 +34,7 @@ MateriaSource& MateriaSource::operator=(const MateriaSource& other)
 		}
 		this->materiaCount = other.materiaCount;
 	}
+	// std::cout << "MateriaSource assignment operator called" << std::endl;
 	return *this;
 }
 MateriaSource::~MateriaSource()
@@ -46,6 +47,7 @@ MateriaSource::~MateriaSource()
 			this->materiaList[i] = NULL;
 		}
 	}
+	// std::cout << "MateriaSource destructor called" << std::endl;
 }
 
 void MateriaSource::learnMateria(AMateria* m)

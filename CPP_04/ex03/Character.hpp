@@ -9,6 +9,7 @@ class Character : public ICharacter
 	private:
 		std::string name;
 		AMateria* inventory[4];
+		AMateria* stor[4];
 
 	public:
 		Character();
@@ -21,7 +22,5 @@ class Character : public ICharacter
 		void equip(AMateria* m);
 		void unequip(int idx);
 		void use(int idx, ICharacter& target);
-		// Helper method to get materia before unequip (to avoid leaks)
-		AMateria* getMateria(int idx) const;
 };
 #endif

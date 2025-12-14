@@ -4,14 +4,20 @@ Character::Character()
 {
 	this->name = "Default";
 	for (int i = 0; i < 4; i++)
+	{
 		this->inventory[i] = NULL;
+		this->stor[i] = NULL;
+	}
 }
 
 Character::Character(const std::string& name)
 {
 	this->name = name;
 	for (int i = 0; i < 4; i++)
+	{
 		this->inventory[i] = NULL;
+		this->stor[i] = NULL;
+	}
 }
 
 Character::Character(const Character& other)
@@ -34,7 +40,8 @@ Character& Character::operator=(const Character& other)
 		this->name = other.name;
 		for(int i = 0; i < 4; i++)
 		{
-			delete this->inventory[i];
+			if (this->inventory[i])
+				delete this->inventory[i];
 
 			if (other.inventory[i] != NULL)
 				this->inventory[i] = other.inventory[i]->clone(); // deep copy
@@ -49,26 +56,32 @@ Character& Character::operator=(const Character& other)
 Character::~Character()
 {
 	for (int i = 0; i < 4; i++)
-		delete this->inventory[i];
+	{
+		if (this->inventory[i])
+			delete this->inventory[i];
+		if (this->stor[i])
+			delete this->stor[i];
+	}
 }
 std::string const & Character::getName() const
 {
-    return name;
+    return (name);
 }
 
 void Character::equip(AMateria* m)
 {
 	if (m == NULL)
-		return;
+		return ;
 	for (int i = 0; i < 4; i++)
 	{
 		if (this->inventory[i] == NULL)
 		{
-			this->inventory[i] = m->clone();
+			this->inventory[i] = m;
 			// std::cout << "Equipped " << m->getType() << " to slot " << i << std::endl;
 			return;
 		}
 	}
+	delete m;
 	// std::cout << "Inventory full cannot equip! " << m->getType() << std::endl;
 }
 
@@ -76,7 +89,12 @@ void Character::unequip(int idx)
 {
 	if (idx >= 0 && idx < 4 && this->inventory[idx] != NULL)
 	{
+		
 		// std::cout << "Unequipped " << this->inventory[idx]->getType() << " from slot " << idx << std::endl;
+		if (this->stor[idx])
+			delete this->stor[idx];
+		this->stor[idx] = this->inventory[idx];
+	
 		this->inventory[idx] = NULL;
 	}
 }
@@ -87,9 +105,3 @@ void Character::use(int idx, ICharacter& target)
 		this->inventory[idx]->use(target);
 }
 
-AMateria* Character::getMateria(int idx) const
-{
-	if (idx >= 0 && idx < 4)
-		return this->inventory[idx];
-	return NULL;
-}
