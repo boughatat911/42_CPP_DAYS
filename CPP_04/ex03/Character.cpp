@@ -26,10 +26,14 @@ Character::Character(const Character& other)
 	for (int i = 0; i < 4; i++)
 	{
 		if (other.inventory[i] != NULL)
-		inventory[i] = other.inventory[i]->clone();
+		{
+			inventory[i] = other.inventory[i]->clone();
+		}
 		else
 			inventory[i] = NULL;
+		stor[i] = NULL;
 	}
+	
 	// std::cout << "character copy constructor called" << std::endl;
 }
 
@@ -81,7 +85,6 @@ void Character::equip(AMateria* m)
 			return;
 		}
 	}
-	delete m;
 	// std::cout << "Inventory full cannot equip! " << m->getType() << std::endl;
 }
 

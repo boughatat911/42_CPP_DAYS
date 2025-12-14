@@ -56,7 +56,7 @@ void MateriaSource::learnMateria(AMateria* m)
 	{
 		this->materiaList[this->materiaCount] = m->clone();
 		this->materiaCount++;
-		delete m;
+		// delete m;
 	}
 }
 
@@ -66,8 +66,8 @@ AMateria* MateriaSource::createMateria(const std::string& type)
 	{
 		if (this->materiaList[i] && this->materiaList[i]->getType() == type)
 		{
-			return this->materiaList[i]->clone();
+			return (this->materiaList[i]->clone());
 		}
 	}
-	return NULL;
+	return (NULL);
 }
