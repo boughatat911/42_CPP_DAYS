@@ -35,8 +35,9 @@ MateriaSource& MateriaSource::operator=(const MateriaSource& other)
 		this->materiaCount = other.materiaCount;
 	}
 	// std::cout << "MateriaSource assignment operator called" << std::endl;
-	return *this;
+	return (*this);
 }
+
 MateriaSource::~MateriaSource()
 {
 	for (int i = 0; i < 4; i++)
@@ -54,9 +55,8 @@ void MateriaSource::learnMateria(AMateria* m)
 {
 	if (this->materiaCount < 4 && m != NULL)
 	{
-		this->materiaList[this->materiaCount] = m->clone();
+		this->materiaList[this->materiaCount] = m;
 		this->materiaCount++;
-		// delete m;
 	}
 }
 
@@ -65,9 +65,7 @@ AMateria* MateriaSource::createMateria(const std::string& type)
 	for (int i = 0; i < this->materiaCount; i++)
 	{
 		if (this->materiaList[i] && this->materiaList[i]->getType() == type)
-		{
 			return (this->materiaList[i]->clone());
-		}
 	}
 	return (NULL);
 }

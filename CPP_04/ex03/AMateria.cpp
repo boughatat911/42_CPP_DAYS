@@ -34,5 +34,5 @@ AMateria::~AMateria()
 
 const std::string& AMateria::getType() const
 {
-	return this->type;
+	return (this->type);
 }

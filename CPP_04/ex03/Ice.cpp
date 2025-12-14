@@ -20,7 +20,7 @@ Ice& Ice::operator=(const Ice& other)
 	if (this != &other)
 		this->type = other.type;
 	//std::cout << "Ice assignment operator called" << std::endl;
-	return *this;
+	return (*this);
 }
 
 void Ice::use(ICharacter& target)

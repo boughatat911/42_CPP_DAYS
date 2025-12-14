@@ -9,7 +9,7 @@ OBJ = $(SRC:.cpp=.o)
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CC) $(OBJ) -o $(NAME)
+	$(CC) $(OBJ) $(CFLAGS) -o $(NAME)
 
 %.o: %.cpp HumanA.hpp HumanB.hpp Weapon.hpp
 	$(CC) $(CFLAGS) -c $< -o $@
