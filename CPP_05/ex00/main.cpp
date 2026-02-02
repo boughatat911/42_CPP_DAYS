@@ -11,10 +11,9 @@ int main() {
 
 	try {
 		Bureaucrat alice("Alice", 151);  // Should throw!
-	} catch (std::exception &e) {
+	} catch (std::exception e) {
 		std::cout << e.what() << std::endl;
 	}
-	std::cout << bob;
 	Bureaucrat valid("Valid", 75);  // Should work fine
     return 0;
 }
