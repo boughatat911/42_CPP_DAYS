@@ -1,33 +1,20 @@
 #include <iostream>
 #include "Bureaucrat.hpp"
 
-class Resource {
-public:
-    Resource() { std::cout << "Resource acquired" << std::endl; }
-    ~Resource() { std::cout << "Resource cleaned up" << std::endl; }
-};
-
-void riskyFunction() {
-    Resource r;  // Local object
-    throw std::runtime_error("Oops!");
-}
 
 int main() {
-	const Bureaucrat obj("boughatat", 10);
-	Bureaucrat obj1;
-	try
-	{
-		obj1 = obj;
-		/* code */
+	try {
+		Bureaucrat bob("Bob", 10);  // Should throw!
+	} catch (std::exception &e) {
+		std::cout << e.what() << std::endl;
 	}
-	catch(int e)
-	{
-		std::cerr << "ayy\n";
-		return 1;
-		// std::cerr << e.what() << '\n';
-	}
-	
-	std::cout << obj1;
 
+	try {
+		Bureaucrat alice("Alice", 151);  // Should throw!
+	} catch (std::exception &e) {
+		std::cout << e.what() << std::endl;
+	}
+	std::cout << bob;
+	Bureaucrat valid("Valid", 75);  // Should work fine
     return 0;
 }
