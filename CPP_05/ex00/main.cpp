@@ -10,8 +10,8 @@ int main() {
 	}
 
 	try {
-		Bureaucrat alice("Alice", 151);  // Should throw!
-	} catch (std::exception e) {
+		Bureaucrat alice("Alice", 15);  // Should throw!
+	} catch (std::exception &e) {
 		std::cout << e.what() << std::endl;
 	}
 	Bureaucrat valid("Valid", 75);  // Should work fine
