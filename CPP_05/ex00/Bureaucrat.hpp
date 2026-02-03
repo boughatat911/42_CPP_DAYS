@@ -2,8 +2,9 @@
 #define BUREAUCRAT_HPP
 
 #include <iostream>
+// #include <exception>
 
-class Bureaucrat :public std::exception
+class Bureaucrat
 {
 	private:
 		const std::string 	_name;
@@ -13,7 +14,7 @@ class Bureaucrat :public std::exception
 		Bureaucrat(std::string name, int grade);
 		Bureaucrat(const Bureaucrat &other);
 		Bureaucrat& operator=(const Bureaucrat &other);
-		virtual ~Bureaucrat() throw();
+		~Bureaucrat();
 	
 		std::string getName() const;
 		int getGrade() const;

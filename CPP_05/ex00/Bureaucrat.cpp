@@ -30,7 +30,7 @@ Bureaucrat& Bureaucrat::operator=(const Bureaucrat &other)
 	return (*this);
 }
 
-Bureaucrat::~Bureaucrat()throw() 
+Bureaucrat::~Bureaucrat() 
 {
 	// std::cout << "Destructor called" << std::endl;
 }

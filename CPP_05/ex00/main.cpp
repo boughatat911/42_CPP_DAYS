@@ -10,7 +10,7 @@ int main() {
 	}
 
 	try {
-		Bureaucrat alice("Alice", 15);  // Should throw!
+		Bureaucrat alice("Alice", 151);  // Should throw!
 	} catch (std::exception &e) {
 		std::cout << e.what() << std::endl;
 	}
