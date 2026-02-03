@@ -1,0 +1,64 @@
+=== Test 1: Valid Bureaucrat Creation ===
+Bob, bureaucrat grade 50.
+
+
+=== Test 2: Grade Too High (0) ===
+Exception caught: Grade is too high
+
+=== Test 3: Grade Too Low (151) ===
+Exception caught: Grade is too low
+
+=== Test 4: Boundary Values (1 and 150) ===
+Highest, bureaucrat grade 1.
+
+Lowest, bureaucrat grade 150.
+
+
+=== Test 5: Increment Grade ===
+Before: Alice, bureaucrat grade 3.
+
+After increment: Alice, bureaucrat grade 2.
+
+After increment: Alice, bureaucrat grade 1.
+
+Exception caught: Grade is too high
+
+=== Test 6: Decrement Grade ===
+Before: Charlie, bureaucrat grade 148.
+
+After decrement: Charlie, bureaucrat grade 149.
+
+After decrement: Charlie, bureaucrat grade 150.
+
+Exception caught: Grade is too low
+
+=== Test 7: Copy Constructor ===
+Original: Original, bureaucrat grade 42.
+
+Copy: Original, bureaucrat grade 42.
+
+
+=== Test 8: Assignment Operator ===
+Before assignment:
+a: Alice, bureaucrat grade 50.
+
+b: Bob, bureaucrat grade 100.
+
+After b = a:
+a: Alice, bureaucrat grade 50.
+
+b: Bob, bureaucrat grade 50.
+
+Note: b's name stays 'Bob' (const member)
+
+=== Test 9: Multiple Exceptions ===
+Test, bureaucrat grade 2.
+
+Test, bureaucrat grade 1.
+
+Caught GradeTooHighException: Grade is too high
+
+=== Test 10: Catching with Base Class ===
+Caught with base class: Grade is too low
+
+=== All Tests Complete ===
