@@ -3,7 +3,7 @@
 
 #include <iostream>
 // #include <exception>
-
+class Form;
 class Bureaucrat
 {
 	private:
@@ -17,9 +17,10 @@ class Bureaucrat
 		~Bureaucrat();
 	
 		std::string getName() const;
-		int getGrade() const;
-		void incrementGrade();
-		void decrementGrade();
+		int 		getGrade() const;
+		void 		incrementGrade();
+		void 		decrementGrade();
+		void		signForm(Form &other);
 		class GradeTooHighException : public std::exception
 		{
 			public:

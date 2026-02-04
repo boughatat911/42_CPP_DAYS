@@ -1,5 +1,5 @@
 #include "Bureaucrat.hpp"
-
+#include "Form.hpp"
 Bureaucrat::Bureaucrat():_name("Default"), _grade(150){}
 
 Bureaucrat::Bureaucrat(std::string name, int grade): _name(name), _grade(grade)
@@ -61,7 +61,6 @@ void Bureaucrat::decrementGrade()
 
 std::ostream& operator<<(std::ostream &os, const Bureaucrat &other)
 {
-	// <name>, bureaucrat grade <grade>
 	os << other.getName() << ", bureaucrat grade " << other.getGrade() << "."<< std::endl;
 	return os;
 }
@@ -73,4 +72,17 @@ const char* Bureaucrat::GradeTooHighException::what() const throw()
 const char* Bureaucrat::GradeTooLowException::what() const throw()
 {
 	return "Grade is too low";
+}
+
+void Bureaucrat::signForm(Form &other)
+{
+	try
+	{
+		other.beSigned(*this);
+		std::cout << this->getName() << " signed " << other.getName() << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << this->getName() << " couldn’t sign " << other.getName() << " because " << e.what() << std::endl;
+	}
 }
