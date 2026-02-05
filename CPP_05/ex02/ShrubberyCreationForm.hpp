@@ -2,8 +2,9 @@
 #define SHRUBBERYCREATIONFORM_HPP
 
 #include <iostream>
+#include "AFrom.hpp"
 
-class ShrubberyCreationForm
+class ShrubberyCreationForm : public AForm
 {
 	private:
 
