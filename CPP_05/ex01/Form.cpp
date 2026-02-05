@@ -12,10 +12,10 @@ Form::Form(const Form &other)
 
 Form& Form::operator=(const Form &other)
 {
-	if (this == &other)
-		return (*this);
-	this->_signed = other._signed;
-	return *this;
+	if (this != &other)
+		this->_signed = other._signed;
+
+	return (*this);
 }
 
 Form::Form(const std::string &name, int gradetosign, int gradetoexecute)
@@ -72,23 +72,15 @@ const char* Form::GradeTooLowException::what() const throw()
 
 std::ostream& operator<<(std::ostream& os, const Form &other)
 {
-	if (other.isSigned())
-	{
-		std::cout << "Form "	<< other.getName()
-								<< " signed: True" 
-								<< " grade to sign: " 
-								<< other.getGradeToSign() 
-								<< " grade to execute: " 
-								<< other.getGradeToExecute();
-	}
-	else
-	{
-		std::cout << "Form "	<< other.getName()
-						<< " signed: False" 
-						<< " grade to sign: " 
-						<< other.getGradeToSign() 
-						<< " grade to execute: " 
-						<< other.getGradeToExecute();
-	}
+	std::string sing = other.isSigned() ? "True" : "False";
+	
+	std::cout << "Form "	<< other.getName()
+							<< " signed: "
+							<< sing
+							<< " grade to sign: " 
+							<< other.getGradeToSign() 
+							<< " grade to execute: " 
+							<< other.getGradeToExecute();
+
 	return os;
 }
