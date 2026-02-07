@@ -1,8 +1,6 @@
 #include "Form.hpp"
 
-// const std::string 	_name(),_signed(),_signed(),_gradetosign(),_gradetoexecute()
-
-Form::Form(): _name("efault"),_signed(false),_gradetosign(150),_gradetoexecute(150){}
+Form::Form(): _name("Default"),_signed(false),_gradetosign(150),_gradetoexecute(150){}
 
 Form::Form(const Form &other)
 :_name(other._name),_signed(other._signed),_gradetosign(other._gradetosign),_gradetoexecute(other._gradetoexecute)
@@ -74,7 +72,7 @@ std::ostream& operator<<(std::ostream& os, const Form &other)
 {
 	std::string sing = other.isSigned() ? "True" : "False";
 	
-	std::cout << "Form "	<< other.getName()
+	os << "Form "	<< other.getName()
 							<< " signed: "
 							<< sing
 							<< " grade to sign: " 

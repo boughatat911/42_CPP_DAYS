@@ -1,24 +1,75 @@
 #include "ShrubberyCreationForm.hpp"
 
-ShrubberyCreationForm::ShrubberyCreationForm()
+ShrubberyCreationForm::ShrubberyCreationForm():_target(""), AForm("ShrubberyCreationForm",145,137)
 {
-	std::cout << "Default constructor called" << std::endl;
+	// std::cout << "Default constructor called" << std::endl;
 }
 
-ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &other)
-{
-	std::cout << "Copy constructor called" << std::endl;
-}
+ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &other):_target(other._target),  AForm(other)
+{ /*std::cout << "Copy constructor called" << std::endl;*/ }
 
 ShrubberyCreationForm &ShrubberyCreationForm::operator=(const ShrubberyCreationForm &other)
 {
 	if (this != &other)
-		std::cout << "Copy assignment operator called" << std::endl;
-	
+	{
+		this->_target = other._target;
+		AForm::operator=(other);
+	}
+	// std::cout << "Copy assignment operator called" << std::endl;
 	return (*this);
 }
 
 ShrubberyCreationForm::~ShrubberyCreationForm()
 {
-	std::cout << "Destructor called" << std::endl;
+	// std::cout << "Destructor called" << std::endl;
+}
+
+void	ShrubberyCreationForm::execute(Bureaucrat const & executor) const
+{
+	AForm::execute(executor);
+
+	std::string outfile = this->_target + "_shrubbery";
+	std::ofstream fout(outfile); // write to this file
+	
+	if (!fout.is_open())
+		throw FailedOpeningFileExeption();
+	
+	const char* art =
+						"                                                         .\n"
+						"                                              .         ;  \n"
+						"                 .              .              ;%     ;;   \n"
+						"                   ,           ,                :;%  %;   \n"
+						"                    :         ;                   :;%;'     .,   \n"
+						"           ,.        %;     %;            ;        %;'    ,;\n"
+						"             ;       ;%;  %%;        ,     %;    ;%;    ,%'\n"
+						"              %;       %;%;      ,  ;       %;  ;%;   ,%;' \n"
+						"               ;%;      %;        ;%;        % ;%;  ,%;'\n"
+						"                `%;.     ;%;     %;'         `;%%;.%;'\n"
+						"                 `:;%.    ;%%. %@;        %; ;@%;%'\n"
+						"                    `:%;.  :;bd%;          %;@%;'\n"
+						"                      `@%:.  :;%.         ;@@%;'   \n"
+						"                        `@%.  `;@%.      ;@@%;         \n"
+						"                          `@%%. `@%%    ;@@%;        \n"
+						"                            ;@%. :@%%  %@@%;       \n"
+						"                              %@bd%%%bd%%:;     \n"
+						"                                #@%%%%%:;;\n"
+						"                                %@@%%%::;\n"
+						"                                %@@@%(o);  . '         \n"
+						"                                %@@@o%;:(.,'         \n"
+						"                            `.. %@@@o%::;         \n"
+						"                               `)@@@o%::;         \n"
+						"                                %@@(o)::;        \n"
+						"                               .%@@@@%::;         \n"
+						"                               ;%@@@@%::;.          \n"
+						"                              ;%@@@@%%:;;;. \n"
+						"                          ...;%@@@@@%%:;;;;,..  ";
+	
+	fout << art;
+	fout.close();
+
+}
+
+const char* FailedOpeningFileExeption::what() const throw()
+{
+	return ("Error opening file!");
 }
