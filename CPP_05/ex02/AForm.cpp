@@ -1,5 +1,5 @@
 #include "AForm.hpp"
-
+#include "Bureaucrat.hpp"
 // #include "Bureaucrat.hpp"
 AForm::AForm(): _name("Default"),_signed(false),_gradetosign(150),_gradetoexecute(150){}
 

@@ -2,8 +2,7 @@
 #define SHRUBBERYCREATIONFORM_HPP
 
 #include <iostream>
-#include "AFrom.hpp"
-
+class AForm;
 class ShrubberyCreationForm : public AForm
 {
 	private:
@@ -12,7 +11,7 @@ class ShrubberyCreationForm : public AForm
 		ShrubberyCreationForm();
 		ShrubberyCreationForm(const ShrubberyCreationForm &other);
 		ShrubberyCreationForm &operator=(const ShrubberyCreationForm &other);
-		ShrubberyCreationForm(std::string &file);
+		ShrubberyCreationForm(std::string target);
 		~ShrubberyCreationForm();
 
 		class FailedOpeningFileExeption : std::exception

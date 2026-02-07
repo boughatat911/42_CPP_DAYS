@@ -1,4 +1,6 @@
 #include "ShrubberyCreationForm.hpp"
+#include <fstream>
+#include "AForm.hpp"
 
 ShrubberyCreationForm::ShrubberyCreationForm():_target(""), AForm("ShrubberyCreationForm",145,137)
 {
@@ -24,6 +26,9 @@ ShrubberyCreationForm::~ShrubberyCreationForm()
 	// std::cout << "Destructor called" << std::endl;
 }
 
+ShrubberyCreationForm::ShrubberyCreationForm(std::string target):_target(target), AForm("ShrubberyCreationForm",145,137)
+{
+}
 void	ShrubberyCreationForm::execute(Bureaucrat const & executor) const
 {
 	AForm::execute(executor);

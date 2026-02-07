@@ -1,5 +1,5 @@
 #include "Bureaucrat.hpp"
-#include "Form.hpp"
+#include "AForm.hpp"
 Bureaucrat::Bureaucrat():_name("Default"), _grade(150){}
 
 Bureaucrat::Bureaucrat(std::string name, int grade): _name(name), _grade(grade)
@@ -74,7 +74,7 @@ const char* Bureaucrat::GradeTooLowException::what() const throw()
 	return "Grade is too low";
 }
 
-void Bureaucrat::signForm(Form &other)
+void Bureaucrat::signForm(AForm &other)
 {
 	try
 	{
@@ -84,5 +84,18 @@ void Bureaucrat::signForm(Form &other)
 	catch(const std::exception& e)
 	{
 		std::cerr << this->getName() << " couldn’t sign " << other.getName() << " because " << e.what() << std::endl;
+	}
+}
+
+void	Bureaucrat::executeForm(AForm const & form) const
+{
+	try
+	{
+		form.execute(*this);
+		std::cout << this->getName() << " executed " << form.getName() << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cout << this->getName() << " couldn’t execute "<< form.getName()<< " because "<< e.what()<< std::endl;
 	}
 }
