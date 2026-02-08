@@ -1,16 +1,16 @@
 #include "PresidentialPardonForm.hpp"
 
-PresidentialPardonForm::PresidentialPardonForm():_target(""), AForm("PresidentialPardonForm",25,5)
+PresidentialPardonForm::PresidentialPardonForm(): AForm("PresidentialPardonForm",25,5), _target("default")
 {
 	// std::cout << "PresidentialPardonForm Default constructor called" << std::endl;
 }
 
-PresidentialPardonForm::PresidentialPardonForm(std::string target):_target(target), AForm("PresidentialPardonForm",25,5)
+PresidentialPardonForm::PresidentialPardonForm(std::string target): AForm("PresidentialPardonForm",25,5), _target(target)
 {
 	// std::cout << "PresidentialPardonForm over constructor called" << std::endl;
 }
 
-PresidentialPardonForm::PresidentialPardonForm(const PresidentialPardonForm &other): _target(other._target),AForm(other)
+PresidentialPardonForm::PresidentialPardonForm(const PresidentialPardonForm &other): AForm(other), _target(other._target)
 {
 	// std::cout << "PresidentialPardonForm Copy constructor called" << std::endl;
 

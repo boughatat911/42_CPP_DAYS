@@ -2,12 +2,12 @@
 #include <fstream>
 #include "AForm.hpp"
 
-ShrubberyCreationForm::ShrubberyCreationForm():_target(""), AForm("ShrubberyCreationForm",145,137)
+ShrubberyCreationForm::ShrubberyCreationForm(): AForm("ShrubberyCreationForm",145,137), _target("default")
 {
 	// std::cout << "Default constructor called" << std::endl;
 }
 
-ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &other):_target(other._target),  AForm(other)
+ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &other): AForm(other), _target(other._target)
 { /*std::cout << "Copy constructor called" << std::endl;*/ }
 
 ShrubberyCreationForm &ShrubberyCreationForm::operator=(const ShrubberyCreationForm &other)
@@ -26,7 +26,7 @@ ShrubberyCreationForm::~ShrubberyCreationForm()
 	// std::cout << "Destructor called" << std::endl;
 }
 
-ShrubberyCreationForm::ShrubberyCreationForm(std::string target):_target(target), AForm("ShrubberyCreationForm",145,137)
+ShrubberyCreationForm::ShrubberyCreationForm(std::string target): AForm("ShrubberyCreationForm",145,137), _target(target)
 {
 }
 void	ShrubberyCreationForm::execute(Bureaucrat const & executor) const
@@ -74,7 +74,7 @@ void	ShrubberyCreationForm::execute(Bureaucrat const & executor) const
 
 }
 
-const char* FailedOpeningFileExeption::what() const throw()
+const char* ShrubberyCreationForm::FailedOpeningFileExeption::what() const throw()
 {
 	return ("Error opening file!");
 }

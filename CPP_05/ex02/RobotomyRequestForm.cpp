@@ -1,16 +1,16 @@
 #include "RobotomyRequestForm.hpp"
 
-RobotomyRequestForm::RobotomyRequestForm():_target(""), AForm("RobotomyRequestForm",72,45)
+RobotomyRequestForm::RobotomyRequestForm(): AForm("RobotomyRequestForm",72,45), _target("Default")
 {
 	// std::cout << "RobotomyRequestForm Default constructor called" << std::endl;
 }
 
-RobotomyRequestForm::RobotomyRequestForm(std::string target):_target(target), AForm("RobotomyRequestForm",72,45)
+RobotomyRequestForm::RobotomyRequestForm(std::string target): AForm("RobotomyRequestForm",72,45), _target(target)
 {
 	// std::cout << "RobotomyRequestForm over constructor called" << std::endl;
 }
 
-RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &other): _target(other._target),AForm(other)
+RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &other): AForm(other), _target(other._target)
 {
 	// std::cout << "RobotomyRequestForm Copy constructor called" << std::endl;
 
