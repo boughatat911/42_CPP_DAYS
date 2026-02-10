@@ -39,7 +39,7 @@ void	ShrubberyCreationForm::execute(Bureaucrat const & executor) const
 	if (!fout.is_open())
 		throw FailedOpeningFileExeption();
 	
-	const char* art =
+	std::string art =
 						"                                                         .\n"
 						"                                              .         ;  \n"
 						"                 .              .              ;%     ;;   \n"
