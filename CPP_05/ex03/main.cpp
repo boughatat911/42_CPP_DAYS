@@ -5,14 +5,14 @@
 
 int main()
 {
-    Intern *     intern = NULL;
+    Intern      intern;
     Bureaucrat  boss("Boss", 1);
     Bureaucrat  low("LowGuy", 150);
 
-    AForm* f1 = intern->makeForm("shrubbery creation", "home");
-    AForm* f2 = intern->makeForm("robotomy request", "Bender");
-    AForm* f3 = intern->makeForm("presidential pardon", "Marvin");
-    AForm* f4 = intern->makeForm("unknown form", "test"); // error case
+    AForm* f1 = intern.makeForm("shrubbery creation", "home");
+    AForm* f2 = intern.makeForm("robotomy request", "Bender");
+    AForm* f3 = intern.makeForm("presidential pardon", "Marvin");
+    AForm* f4 = intern.makeForm("unknown form", "test"); // error case
 
     std::cout << "----- TEST SIGN & EXECUTE -----" << std::endl;
 

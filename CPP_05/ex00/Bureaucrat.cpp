@@ -1,6 +1,9 @@
 #include "Bureaucrat.hpp"
 
-Bureaucrat::Bureaucrat():_name("Default"), _grade(150){}
+Bureaucrat::Bureaucrat():_name("Default"), _grade(150)
+{
+	std::cout << "Bureaucrat Default constructor called" << std::endl;
+}
 
 Bureaucrat::Bureaucrat(std::string name, int grade): _name(name), _grade(grade)
 {
@@ -32,7 +35,7 @@ Bureaucrat& Bureaucrat::operator=(const Bureaucrat &other)
 
 Bureaucrat::~Bureaucrat() 
 {
-	std::cout << "Destructor called" << std::endl;
+	std::cout << "Bureaucrat Destructor called" << std::endl;
 }
 
 std::string Bureaucrat::getName() const

@@ -1,0 +1,138 @@
+{
+  "introduction": {
+    "rules": [
+      "Remain polite, courteous, respectful and constructive throughout the evaluation process.",
+      "Identify possible dysfunctions and discuss them with the evaluated student/group.",
+      "Keep an open mind regarding interpretation differences.",
+      "Grade honestly and seriously."
+    ]
+  },
+  "guidelines": [
+    "Only grade work present in the official Git repository.",
+    "Verify repository ownership.",
+    "Ensure no malicious aliases are used.",
+    "Review grading scripts if applicable.",
+    "Read the entire subject before evaluating if not completed yourself.",
+    "Use flags for empty repository, non-functioning program, Norm errors, cheating.",
+    "No segfault or unexpected termination during defense.",
+    "Do not edit files except configuration file (if agreed).",
+    "Verify absence of memory leaks (leaks, valgrind, e_fence allowed)."
+  ],
+  "attachments": [
+    "subject.pdf"
+  ],
+  "preliminaries": {
+    "cheating_policy": "If cheating is suspected, stop evaluation and use the 'Cheat' flag."
+  },
+  "prerequisites": {
+    "points": 20,
+    "compilation": {
+      "required_flags": ["-Wall", "-Wextra", "-Werror"],
+      "standard": "C++98",
+      "compiler": "c++"
+    },
+    "invalid_if": [
+      "Function implemented in header (except templates)",
+      "Makefile missing required flags",
+      "Wrong compiler"
+    ],
+    "forbidden_function_flag": [
+      "C functions (alloc, printf, free)",
+      "Function not allowed by guidelines",
+      "using namespace <ns_name>",
+      "friend keyword",
+      "External library",
+      "Non C++98 features"
+    ]
+  },
+  "exercises": [
+    {
+      "id": "ex00",
+      "title": "Mommy, when I grow up, I want to be a bureaucrat!",
+      "sections": [
+        {
+          "name": "First check",
+          "points": 20,
+          "checks": [
+            "Makefile compiles with appropriate flags",
+            "Bureaucrat class exists",
+            "Constant name attribute",
+            "Grade from 1 (highest) to 150 (lowest)",
+            "Exceptions for invalid grade",
+            "Accessors for attributes",
+            "Increment/decrement functions",
+            "Exceptions inherit from std::exception",
+            "operator<< overload implemented"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ex01",
+      "title": "Form up, maggots!",
+      "sections": [
+        {
+          "name": "Form",
+          "points": 20,
+          "checks": [
+            "Makefile compiles",
+            "Form class exists",
+            "Constant name",
+            "Signed boolean (initially false)",
+            "Constant grade to sign",
+            "Constant grade to execute",
+            "Private attributes",
+            "Grade rules identical to Bureaucrat",
+            "Accessors implemented",
+            "operator<< overload implemented",
+            "Form::beSigned() works correctly",
+            "Bureaucrat::signForm() works correctly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ex02",
+      "title": "No, you need form 28B, not 28C...",
+      "sections": [
+        {
+          "name": "Forms that actually do something",
+          "points": 20,
+          "checks": [
+            "Makefile compiles",
+            "Concrete forms conform to subject",
+            "Correct required grades",
+            "Single target parameter in constructor",
+            "AForm::execute(Bureaucrat const & executor) works",
+            "Grade and signed checks implemented properly",
+            "Bureaucrat::executeForm() works correctly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ex03",
+      "title": "At least this beats coffee-making",
+      "sections": [
+        {
+          "name": "Intern",
+          "points": 10,
+          "checks": [
+            "Makefile compiles",
+            "Intern class exists",
+            "makeForm() implemented correctly"
+          ]
+        },
+        {
+          "name": "Good dispatching",
+          "points": 10,
+          "checks": [
+            "makeForm uses array of function pointers or equivalent dispatch mechanism",
+            "No long if/else-if branching chains"
+          ]
+        }
+      ]
+    }
+  ],
+  "total_score": 100
+}

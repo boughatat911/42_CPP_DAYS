@@ -5,13 +5,13 @@ int main()
 {
     std::cout << "=== Test 1: Valid Bureaucrat Creation ===" << std::endl;
     try {
-        Bureaucrat bob("Bob", 50);
+        Bureaucrat bob("Bob", 10);
         std::cout << bob << std::endl;
     }
     catch (std::exception &e) {
         std::cout << "Exception: " << e.what() << std::endl;
     }
-    // std::cout << std::endl;
+    std::cout << std::endl;
 
     // std::cout << "=== Test 2: Grade Too High (0) ===" << std::endl;
     // try {
