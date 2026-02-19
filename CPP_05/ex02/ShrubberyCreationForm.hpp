@@ -15,9 +15,10 @@ class ShrubberyCreationForm : public AForm
 		ShrubberyCreationForm(std::string target);
 		~ShrubberyCreationForm();
 
-		class FailedOpeningFileExeption : std::exception
+		class FailedOpeningFileExeption : public std::exception
 		{
-			const char* what() const throw();
+			public:
+				const char* what() const throw();
 		};
 		void	execute(Bureaucrat const & executor) const;
 };

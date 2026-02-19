@@ -13,7 +13,7 @@ class Intern
 		Intern(const Intern &other);
 		Intern &operator=(const Intern &other);
 		~Intern();
-		AForm* makeForm(std::string name, std::string target);
+		AForm* makeForm(const std::string &name, const std::string &target);
 
 		AForm* createShrubbery(std::string target);
 		AForm* createRobotomy(std::string target);
