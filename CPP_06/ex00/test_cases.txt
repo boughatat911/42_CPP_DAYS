@@ -1,0 +1,50 @@
+# Test Cases for ScalarConverter
+
+# Basic types
+0
+42
+-42
+a
+z
+
+# Edge cases - char
+'
+"
+
+# Edge cases - int
+2147483647
+-2147483648
+2147483648
+-2147483649
+
+# Float literals
+42.0f
+-42.5f
+0.0f
+123.456f
+
+# Double literals
+42.0
+-42.5
+0.0
+123.456
+
+# Special values
+nan
+nanf
++inf
++inff
+-inf
+-inff
+
+# Invalid formats
+42.
+.42
+42.f
+.42f
+abc
+42f
+42.0.0
+++42
+--42
++-42

@@ -1,0 +1,73 @@
+{
+	"preliminaries": {
+	  "warning": "If cheating is suspected, the evaluation stops here. Use the \"Cheat\" flag to report it. Take this decision calmly, wisely, and please, use this button with caution.",
+	  "prerequisites": {
+		"points": 20,
+		"requirements": [
+		  "The code must compile with c++ and the flags -Wall -Wextra -Werror.",
+		  "The project must follow the C++98 standard. C++11 (and later) functions or containers are NOT expected."
+		],
+		"do_not_grade_if": [
+		  "A function is implemented in a header file (except for template functions).",
+		  "A Makefile compiles without the required flags and/or another compiler than c++."
+		],
+		"flag_forbidden_function_if": [
+		  "Use of a \"C\" function (*alloc, *printf, free).",
+		  "Use of a function not allowed in the exercise guidelines.",
+		  "Use of \"using namespace <ns_name>\" or the \"friend\" keyword.",
+		  "Use of an external library, or features from versions other than C++98."
+		]
+	  }
+	},
+	"exercise_00": {
+	  "title": "Conversion of scalar types",
+	  "description": "This exercise is about using the static_cast.",
+	  "evaluation": {
+		"name": "Scalar conversion",
+		"points": 30,
+		"criteria": [
+		  "Did the student create a class with a private constructor, and static methods?",
+		  "Did the student use the static_cast to convert values?",
+		  "Accept the use of implicit casts for promotion casts only.",
+		  "Does the program work as required?"
+		],
+		"notes": [
+		  "Please don't be too uncompromising towards the exercise's outputs if the spirit of the exercise is respected.",
+		  "Even if this exercise is wrong, continue the evaluation process."
+		]
+	  }
+	},
+	"exercise_01": {
+	  "title": "Serialization",
+	  "description": "This exercise is about using the reinterpret_cast.",
+	  "evaluation": {
+		"name": "Retyping of raw data",
+		"points": 30,
+		"criteria": [
+		  "Does the program work as required?",
+		  "Did the student create a class with a private constructor, and static methods?",
+		  "The reinterpret_cast<> should be used twice:",
+		  "First from data* to uintptr_t.",
+		  "Then, from uintptr_t to data*.",
+		  "The resulting data struct should be usable."
+		]
+	  }
+	},
+	"exercise_02": {
+	  "title": "Identify real type",
+	  "description": "This exercise is about using the dynamic_cast.",
+	  "evaluation": {
+		"name": "Real type identification",
+		"points": 20,
+		"criteria": [
+		  "Does the program work as required?",
+		  "Did the student use the dynamic_cast to identify the real type?",
+		  "void identify(Base* p) should check if the cast return is NULL.",
+		  "void identify(Base& p) should use a try and catch block to check if the cast failed."
+		],
+		"constraints": [
+		  "The header <typeinfo> must not appear anywhere."
+		]
+	  }
+	}
+  }
