@@ -1,25 +1,25 @@
 #include "ScalarConverter.hpp"
 #include <limits>
-#include <cmath>
 #include <iomanip>
 #include <cstdlib>
-#include <cerrno>
+enum Type { CHAR, INT, FLOAT, DOUBLE, SSTR, INVALID };
 
-ScalarConverter::ScalarConverter() {}
-ScalarConverter::ScalarConverter(const ScalarConverter &other) { (void)other; }
-ScalarConverter &ScalarConverter::operator=(const ScalarConverter &other) { (void)other; return *this; }
-ScalarConverter::~ScalarConverter() {}
+bool is_sstr(const std::string& str)
+{
+	return (str == "nan"  ||
+			str == "nanf" ||
+			str == "+inf" ||
+			str == "+inff"||
+			str == "-inf" ||
+			str == "-inff");
+}
 
-enum Type { CHAR, INT, FLOAT, DOUBLE, INVALID };
-
-// Check if string is a single printable character
-static bool isChar(const std::string &str)
+bool is_char(const std::string &str)
 {
 	return (str.length() == 1 && !isdigit(str[0]) && isprint(str[0]));
 }
 
-// Check if string is an integer
-static bool isInt(const std::string &str)
+bool is_int(const std::string &str)
 {
 	size_t i = (str[0] == '+' || str[0] == '-') ? 1 : 0;
 	if (i >= str.length())
@@ -30,137 +30,188 @@ static bool isInt(const std::string &str)
 	return true;
 }
 
-// Helper to validate decimal format (must have digits before AND after dot)
-static bool hasValidDecimal(const std::string &str)
+bool is_float(const std::string &str)
 {
-	size_t i = (str[0] == '+' || str[0] == '-') ? 1 : 0;
-	size_t dot = str.find('.');
-	if (dot == std::string::npos || dot <= i || dot >= str.length() - 1)
-		return false;
-	
+	if (str.empty())
+		return (false);
+
+	size_t i = 0;
+
+	if (str[i] == '+' || str[i] == '-')
+		i++;
+
+	bool hasDigitBeforeDot = false;
+	bool hasDigitAfterDot = false;
+	bool hasDot = false;
+
 	for (; i < str.length(); i++)
-		if (str[i] != '.' && !isdigit(str[i]))
-			return false;
-	return true;
-}
+	{
+		if (isdigit(str[i]))
+		{
+			if (!hasDot)
+				hasDigitBeforeDot = true;
+			else
+				hasDigitAfterDot = true;
+		}
+		else if (str[i] == '.' && !hasDot)
+			hasDot = true;
+		else if (str[i] == 'f' && i == str.length() - 1)
+			return (hasDot && hasDigitBeforeDot && hasDigitAfterDot);
+		else
+			return (false);
+	}
 
-// Check if string is a float
-static bool isFloat(const std::string &str)
+	return (false);
+}
+bool is_double(const std::string &str)
 {
-	if (str == "-inff" || str == "+inff" || str == "nanf")
-		return true;
-	if (str.length() < 4 || str[str.length() - 1] != 'f')
+	if (str.empty())
 		return false;
-	return hasValidDecimal(str.substr(0, str.length() - 1));
+
+	size_t i = 0;
+
+	if (str[i] == '+' || str[i] == '-')
+		i++;
+
+	bool hasDigitBeforeDot = false;
+	bool hasDigitAfterDot = false;
+	bool hasDot = false;
+
+	for (; i < str.length(); i++)
+	{
+		if (isdigit(str[i]))
+		{
+			if (!hasDot)
+				hasDigitBeforeDot = true;
+			else
+				hasDigitAfterDot = true;
+		}
+		else if (str[i] == '.' && !hasDot)
+			hasDot = true;
+		else
+			return false;
+	}
+
+	return (hasDot && hasDigitBeforeDot && hasDigitAfterDot);
 }
 
-// Check if string is a double
-static bool isDouble(const std::string &str)
+static Type input_type(const std::string &str)
 {
-	if (str == "-inf" || str == "+inf" || str == "nan")
-		return true;
-	return hasValidDecimal(str);
-}
+	if (is_sstr(str))
+	return SSTR;
 
-// Detect input type
-static Type detectType(const std::string &str)
-{
-	if (isChar(str)) return CHAR;
-	if (isInt(str)) return INT;
-	if (isFloat(str)) return FLOAT;
-	if (isDouble(str)) return DOUBLE;
+	if (is_char(str))
+		return CHAR;
+
+	if (is_int(str))
+		return INT;
+
+	if (is_float(str))
+		return FLOAT;
+
+	if (is_double(str))
+		return DOUBLE;
+
 	return INVALID;
 }
 
-// Convert string to double value
-static double parseValue(const std::string &str, Type type, bool &error)
+long	ft_atoi(const char *str)
 {
-	if (type == CHAR)
-		return static_cast<double>(str[0]);
-	
-	if (type == INT)
+	long	sign;
+	long	num;
+
+	sign = 1;
+	num = 0;
+	if (!str || *str == '\0')
+		return (2147483648);
+	if ((*str == '-' || *str == '+') && *(str + 1))
 	{
-		errno = 0;
-		long tmp = std::strtol(str.c_str(), NULL, 10);
-		if (errno == ERANGE || tmp < -2147483648 || tmp > 2147483647)
-			error = true;
-		return static_cast<double>(tmp);
+		if (*str == '-')
+			sign = -1;
+		str++;
 	}
-	
-	std::string parseStr = str;
-	if (str == "nanf" || str == "nan")
-		return std::numeric_limits<double>::quiet_NaN();
-	if (str == "+inff" || str == "+inf")
-		return std::numeric_limits<double>::infinity();
-	if (str == "-inff" || str == "-inf")
-		return -std::numeric_limits<double>::infinity();
-	if (type == FLOAT)
-		parseStr = str.substr(0, str.length() - 1);
-	
-	errno = 0;
-	double val = std::strtod(parseStr.c_str(), NULL);
-	if (errno == ERANGE)
-		error = true;
-	return val;
+	else if (*str == '-' || *str == '+')
+		return (2147483648);
+	while (*str >= '0' && *str <= '9')
+	{
+		num = (num * 10) + (*str - '0');
+		if ((num * sign) > 2147483647 || (num * sign) < -2147483648)
+			return (2147483648);
+		str++;
+	}
+	if (*str != '\0')
+		return (2147483648);
+	return (sign * num);
 }
 
-// Print char conversion
-static void printChar(double value, bool error)
+static void ft_cast(const std::string &str, Type type)
 {
-	if (error || std::isnan(value) || std::isinf(value) || value < 0 || value > 127)
-		std::cout << "char: impossible" << std::endl;
-	else if (value < 32 || value > 126)
-		std::cout << "char: Non displayable" << std::endl;
-	else
-		std::cout << "char: '" << static_cast<char>(value) << "'" << std::endl;
+    double input;
+
+    if (type == CHAR)
+        input = static_cast<double>(str[0]);
+    else if (type == INT)
+        input = std::strtod(str.c_str(), NULL);
+    else if (type == FLOAT)
+        input = std::strtod(str.c_str(), NULL);
+    else if (type == DOUBLE)
+        input = std::strtod(str.c_str(), NULL);
+    else
+        return;
+
+    char  c = static_cast<char>(input);
+    int   i = static_cast<int>(input);
+    float f = static_cast<float>(input);
+
+    // ---- CHAR ----
+    if (input < 0 || input > 127)
+        std::cout << "char: impossible\n";
+    else if (!isprint(c))
+        std::cout << "char: Non displayable\n";
+    else
+        std::cout << "char: '" << c << "'\n";
+
+    // ---- INT ----
+    if (input > 2147483647 || input < -2147483648)
+        std::cout << "int: impossible\n";
+    else
+        std::cout << "int: " << i << "\n";
+
+    // ---- FLOAT ----
+// ---- FLOAT ----
+std::cout << std::fixed << std::setprecision(1);
+std::cout << "float: " << f << "f\n";
+
+// ---- DOUBLE ----
+std::cout << "double: " << input << "\n";
 }
 
-// Print int conversion
-static void printInt(double value, bool error)
+static void ft_sstr(const std::string &str)
 {
-	if (error || std::isnan(value) || std::isinf(value) || 
-		value < -2147483648 || value > 2147483647)
-		std::cout << "int: impossible" << std::endl;
-	else
-		std::cout << "int: " << static_cast<int>(value) << std::endl;
+	if (str == "nan" || str == "nanf")
+		std::cout << "char: impossible\nint: impossible\nfloat: nanf\ndouble: nan" << std::endl;
+	else if (str == "+inf" || str == "+inff")
+		std::cout << "char: impossible\nint: impossible\nfloat: +inff\ndouble: +inf" << std::endl;
+	else if (str == "-inf" || str == "-inff")
+		std::cout << "char: impossible\nint: impossible\nfloat: -inff\ndouble: -inf" << std::endl;
 }
 
-// Print float conversion
-static void printFloat(double value, bool error)
-{
-	if (error)
-		std::cout << "float: impossible" << std::endl;
-	else if (std::isnan(value))
-		std::cout << "float: nanf" << std::endl;
-	else if (std::isinf(value))
-		std::cout << "float: " << (value > 0 ? "+inff" : "-inff") << std::endl;
-	else
-		std::cout << "float: " << std::fixed << std::setprecision(1) 
-				  << static_cast<float>(value) << "f" << std::endl;
-}
-
-// Print double conversion
-static void printDouble(double value, bool error)
-{
-	if (error)
-		std::cout << "double: impossible" << std::endl;
-	else if (std::isnan(value))
-		std::cout << "double: nan" << std::endl;
-	else if (std::isinf(value))
-		std::cout << "double: " << (value > 0 ? "+inf" : "-inf") << std::endl;
-	else
-		std::cout << "double: " << std::fixed << std::setprecision(1) << value << std::endl;
-}
-
-// Main conversion function
 void ScalarConverter::convert(const std::string &str)
 {
-	Type type = detectType(str);
-	bool error = (type == INVALID);
-	double value = error ? 0 : parseValue(str, type, error);
-
-	printChar(value, error);
-	printInt(value, error);
-	printFloat(value, error);
-	printDouble(value, error);
+	Type type = input_type(str);
+	if (type == INVALID)
+	{
+		std::cout << "char: impossible" << std::endl;
+		std::cout << "int: impossible" << std::endl;
+		std::cout << "float: impossible" << std::endl;
+		std::cout << "double: impossible" << std::endl;
+	
+		return ;
+	}
+	else if (type == SSTR)
+	{
+		ft_sstr(str);
+		return ;
+	}
+	ft_cast(str, type);
 }
