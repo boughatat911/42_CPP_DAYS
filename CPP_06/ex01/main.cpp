@@ -4,8 +4,8 @@ int main()
 {
     Data data;
 
-    data.id = 42;
-    data.name = "amine";
+    data.id = 911;
+    data.name = "boughatat";
 
     Data* ptr = &data;
 
