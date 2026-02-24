@@ -14,8 +14,8 @@ class Serializer
 	private:
 		Serializer();
 		~Serializer();
-		Serializer(const Serializer&);
-		Serializer& operator=(const Serializer&);
+		Serializer(const Serializer& other);
+		Serializer& operator=(const Serializer& other);
 
 	public:
 		static uintptr_t serialize(Data* ptr);

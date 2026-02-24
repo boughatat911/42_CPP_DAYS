@@ -1,7 +1,14 @@
 #include "ScalarConverter.hpp"
-#include <limits>
 #include <iomanip>
-#include <cstdlib>
+
+ScalarConverter::ScalarConverter(){}
+ScalarConverter::ScalarConverter(const ScalarConverter &other){(void)other;}
+ScalarConverter& ScalarConverter::operator=(const ScalarConverter &other){
+	(void)other;
+	return *this;
+}
+ScalarConverter::~ScalarConverter(){}
+
 enum Type { CHAR, INT, FLOAT, DOUBLE, SSTR, INVALID };
 
 bool is_sstr(const std::string& str)
