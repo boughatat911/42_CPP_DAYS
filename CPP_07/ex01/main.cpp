@@ -3,16 +3,31 @@
 template <typename T> void ft_print(const T &x)  
 {
 	std::cout << x << std::endl;
-	// for(int i = 0; i < n; i++)
-	// 	func(arr[i]);
+}
+
+template <typename T> void ft_increment(T &x)  
+{
+	x++;
 }
 
 int main()
 {
-	iter obj;
+	std::cout << "Test 1: const array with const function" << std::endl;
+	const double d[3] = {1.1, 2.2, 3.4};
+	iter(d, 3, ft_print);
 
-	// int i [3] = {1,2,3};
-	const double d [3] = {1.1,2.2,3.4};
-	obj._iter(d, 3,ft_print);
+	std::cout << "\nTest 2: non-const array with const function" << std::endl;
+	int i[3] = {1, 2, 3};
+	iter(i, 3, ft_print<int>);
 
+	std::cout << "\nTest 3: non-const array with non-const function" << std::endl;
+	iter(i, 3, ft_increment);
+	std::cout << "After increment:" << std::endl;
+	iter(i, 3, ft_print<int>);
+
+	std::cout << "\nTest 4: string array" << std::endl;
+	std::string s[3] = {"hello", "world", "!"};
+	iter(s, 3, ft_print<std::string>);
+
+	return 0;
 }

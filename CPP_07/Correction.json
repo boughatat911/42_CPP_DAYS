@@ -1,0 +1,98 @@
+{
+  "module": "CPP Module 07",
+  "sections": [
+    {
+      "title": "Introduction",
+      "rules": [
+        "Remain polite, courteous, respectful and constructive throughout the evaluation process.",
+        "Identify possible dysfunctions in the evaluated project and discuss them.",
+        "Keep an open mind about different interpretations of the subject.",
+        "Grade honestly and seriously."
+      ]
+    },
+    {
+      "title": "Guidelines",
+      "items": [
+        "Only grade the work in the student's Git repository.",
+        "Verify the repository belongs to the correct student/group.",
+        "Ensure no malicious aliases are used.",
+        "Review any grading scripts together if applicable.",
+        "Read the entire subject before evaluating if you haven’t completed it.",
+        "Use flags for empty repository, non-functioning program, Norm error, cheating (0 or -42 in case of cheating).",
+        "No segfault or unexpected termination allowed during defense.",
+        "Verify absence of memory leaks (use leaks, valgrind, e_fence)."
+      ]
+    },
+    {
+      "title": "Preliminaries",
+      "cheating_policy": "If cheating is suspected, stop evaluation and use the 'Cheat' flag."
+    },
+    {
+      "title": "Prerequisites",
+      "points": 20,
+      "requirements": [
+        "Code compiles with c++ using -Wall -Wextra -Werror",
+        "Must follow C++98 standard",
+        "No C++11 or later features"
+      ],
+      "invalid_if": [
+        "Function implemented in header (except templates)",
+        "Makefile missing required flags or wrong compiler"
+      ],
+      "forbidden_flags": [
+        "Use of C functions (*alloc, *printf, free)",
+        "Use of forbidden functions",
+        "Use of 'using namespace <ns_name>'",
+        "Use of 'friend' keyword",
+        "Use of external libraries",
+        "Use of non C++98 features"
+      ]
+    },
+    {
+      "exercise": "Exercise 00",
+      "title": "Start with a few functions",
+      "description": "Write 3 template functions: swap(), min(), max().",
+      "evaluation": [
+        {
+          "criteria": "Simple types",
+          "points": 15,
+          "description": "Works with simple types (e.g., int)."
+        },
+        {
+          "criteria": "Complex types",
+          "points": 15,
+          "description": "Works with complex types (as in ex00.cpp)."
+        }
+      ]
+    },
+    {
+      "exercise": "Exercise 01",
+      "title": "Iter",
+      "description": "Generic function to iterate through arrays.",
+      "evaluation": [
+        {
+          "criteria": "Does it work?",
+          "points": 30,
+          "expected_output": [0, 1, 2, 3, 4, 42, 42, 42, 42, 42]
+        }
+      ]
+    },
+    {
+      "exercise": "Exercise 02",
+      "title": "Array",
+      "description": "Class template behaving like an array. Must use new[].",
+      "evaluation": [
+        {
+          "criteria": "Constructors",
+          "points": 10,
+          "description": "Empty array and sized array creation works."
+        },
+        {
+          "criteria": "Access",
+          "points": 10,
+          "description": "operator[] works for read/write, throws std::exception if out of range."
+        }
+      ]
+    }
+  ]
+}

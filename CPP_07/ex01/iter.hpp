@@ -3,26 +3,16 @@
 
 #include <iostream>
 
-class iter
+template <typename T> void iter(T *arr, const int &n, void (*func)(T &x))
 {
-	private:
+	for (int i = 0; i < n; i++)
+		func(arr[i]);
+}
 
-	public:
-		iter(){};
-		iter(const iter &other);
-		iter &operator=(const iter &other);
-		~iter(){};
-
-		template <typename T> void _iter(T *arr, const int &n, void (*func)(T &x))
-		{
-			for (int i = 0; i < n; i++)
-				func(arr[i]);
-		}
-		template <typename T> void _iter(const T *arr, const int &n, void (*func)(const T &x))
-		{
-			for(int i = 0; i < n; i++)
-				func(arr[i]);
-		}
-};
+template <typename T> void iter(const T *arr, const int &n, void (*func)(const T &x))
+{
+	for(int i = 0; i < n; i++)
+		func(arr[i]);
+}
 
 #endif
