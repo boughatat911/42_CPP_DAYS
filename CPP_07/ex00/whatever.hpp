@@ -8,22 +8,26 @@ class whatever
 	private:
 
 	public:
-		whatever();
+		whatever(){};
 		whatever(const whatever &other);
 		whatever &operator=(const whatever &other);
-		~whatever();
+		~whatever(){};
 
-        template <typename T> T swap(T &x, T &y){
+        template <typename T> void swap(T &x, T &y){
             T tmp = x;
-            x = b;
-            b = tmp;
+            x = y;
+            y = tmp;
         }
 
         template <typename T> T min(T &x, T &y){
-            return (x > y) ? x : y;
+            if (x == y)
+				return y;
+			return (x < y) ? x : y;
         }
-        template <typename T> T min(T &x, T &y){
-            return (x < y) ? x : y;
+        template <typename T> T max(T &x, T &y){
+          	if (x == y)
+				return y;
+		    return (x > y) ? x : y;
         }
 };
 
