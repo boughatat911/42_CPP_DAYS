@@ -13,7 +13,7 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
 
-%.o: %.cpp Array.hpp main.cpp
+%.o: %.cpp Array.hpp
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
