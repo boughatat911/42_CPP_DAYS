@@ -14,7 +14,7 @@ int main()
         easyfind(numbers, 30);
         std::cout << "found" << std::endl;
 
-        easyfind(numbers, 99);
+        easyfind(numbers, 100);
         std::cout << "found" << std::endl;
     }
     catch (const char *e)

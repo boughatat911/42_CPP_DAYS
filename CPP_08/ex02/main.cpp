@@ -25,3 +25,63 @@ int main()
 	std::stack<int> s(mstack);
 	return 0;
 }
+
+// int main()
+// {
+// 	MutantStack<int> obj;
+// 	std::cout << "=== Test 1 ===" << std::endl;
+
+// 	obj.push(5);
+// 	obj.push(15);
+// 	obj.push(25);
+
+// 	std::cout << "top: " << obj.top() << std::endl;
+// 	std::cout << "size: " << obj.size() << std::endl;
+
+// 	std::cout << "=== Test 2 ===" << std::endl;
+
+// 	MutantStack<int> obj2;
+
+// 	for (int i = 1; i <= 5; i++)
+// 		obj2.push(i);
+
+// 	for (MutantStack<int>::iterator it = obj2.begin(); it != obj2.end(); ++it)
+// 		std::cout << *it << " ";
+
+// 	std::cout << "\n\n===================\n" << std::endl;
+
+// 	MutantStack<int> s;
+
+// 	std::cout << "=== push test ===" << std::endl;
+	
+// 	for (int i = 1; i <= 5; i++)
+// 		s.push(i * 10);
+
+// 	std::cout << "size: " << s.size() << std::endl;
+// 	std::cout << "top: " << s.top() << std::endl;
+
+// 	std::cout << "\n=== iteration ===" << std::endl;
+	
+// 	for (MutantStack<int>::iterator it = s.begin(); it != s.end(); ++it)
+// 		std::cout << *it << " ";
+// 	std::cout << std::endl;
+
+// 	std::cout << "\n=== pop test ===" << std::endl;
+	
+// 	s.pop();
+// 	std::cout << "new top: " << s.top() << std::endl;
+// 	std::cout << "size: " << s.size() << std::endl;
+
+// 	std::cout << "\n=== iteration again ===" << std::endl;
+	
+// 	for (MutantStack<int>::iterator it = s.begin(); it != s.end(); ++it)
+// 		std::cout << *it << " ";
+// 	std::cout << std::endl;
+
+// 	std::cout << "\n=== copy to std::stack ===" << std::endl;
+	
+// 	std::stack<int> normal(s);
+// 	std::cout << "std::stack top: " << normal.top() << std::endl;
+
+// 	return 0;
+// }

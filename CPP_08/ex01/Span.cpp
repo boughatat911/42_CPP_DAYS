@@ -3,14 +3,21 @@
 Span::Span(){}
 
 Span::Span(unsigned int n):_n(n){}
-// Span::Span(const Span &other){
 
-// }
+Span::Span(const Span &other)
+{	this->_n = other._n;
+	this->num = other.num;
+}
 
-// Span &Span::operator=(const Span &other)
-// {
-
-// }
+Span &Span::operator=(const Span &other)
+{
+	if (this != &other)
+	{
+		this->_n = other._n;
+		this->num = other.num;
+	}
+	return *this;
+}
 
 Span::~Span(){}
 
@@ -47,7 +54,6 @@ unsigned int Span::longestSpan()
     int min = *std::min_element(num.begin(), num.end());
     int max = *std::max_element(num.begin(), num.end());
 
-    return static_cast<unsigned int>(
-        static_cast<long>(max) - static_cast<long>(min)
+    return static_cast<unsigned int>(static_cast<long>(max) - static_cast<long>(min)
     );
 }

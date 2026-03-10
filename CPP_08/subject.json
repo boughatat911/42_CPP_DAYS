@@ -1,0 +1,136 @@
+{
+	"title": "C++ Module 08",
+	"subtitle": "Templated containers, iterators, algorithms",
+	"version": "10.1",
+	"chapters": [
+	  {
+		"id": 1,
+		"title": "Introduction",
+		"content": "C++ is a general-purpose programming language created by Bjarne Stroustrup as an extension of C. The goal of these modules is to introduce Object-Oriented Programming using C++ while following the C++98 standard."
+	  },
+	  {
+		"id": 2,
+		"title": "General rules",
+		"compiling": {
+		  "compiler": "c++",
+		  "flags": ["-Wall", "-Wextra", "-Werror"],
+		  "standard": "C++98"
+		},
+		"formatting": {
+		  "directory_format": "ex00, ex01, ..., exn",
+		  "class_naming": "UpperCamelCase",
+		  "file_naming": ["ClassName.hpp", "ClassName.cpp", "ClassName.tpp"],
+		  "output_rule": "All output messages must end with newline"
+		},
+		"allowed": [
+		  "Standard C++ library"
+		],
+		"forbidden": [
+		  "External libraries",
+		  "C++11 or later features",
+		  "printf",
+		  "alloc",
+		  "free"
+		],
+		"design_requirements": [
+		  "Avoid memory leaks",
+		  "Classes must follow Orthodox Canonical Form",
+		  "Function implementations should not be placed in headers except templates",
+		  "Headers must contain include guards"
+		]
+	  },
+	  {
+		"id": 3,
+		"title": "Module-specific rules",
+		"requirements": [
+		  "Use STL containers like vector, list, map",
+		  "Use STL algorithms from <algorithm>",
+		  "Use STL as much as possible",
+		  "Templates may be implemented in header or .tpp files"
+		]
+	  },
+	  {
+		"id": 4,
+		"title": "AI Instructions",
+		"context": "Students should prioritize reasoning and learning rather than relying directly on AI solutions.",
+		"main_message": [
+		  "Build strong foundations",
+		  "Develop technical skills",
+		  "Engage in peer learning",
+		  "Learning process is more important than results"
+		],
+		"rules": [
+		  "Apply reasoning before using AI",
+		  "Do not ask AI for direct answers"
+		]
+	  },
+	  {
+		"id": 5,
+		"title": "Exercise 00",
+		"name": "Easy find",
+		"directory": "ex00",
+		"files": [
+		  "Makefile",
+		  "main.cpp",
+		  "easyfind.h or easyfind.hpp",
+		  "optional easyfind.tpp"
+		],
+		"description": "Implement a function template easyfind(T, int) that searches for the first occurrence of an integer in a container of integers.",
+		"notes": [
+		  "Throw exception or return error if not found",
+		  "Associative containers do not need to be handled"
+		]
+	  },
+	  {
+		"id": 6,
+		"title": "Exercise 01",
+		"name": "Span",
+		"directory": "ex01",
+		"files": [
+		  "Makefile",
+		  "main.cpp",
+		  "Span.h or Span.hpp",
+		  "Span.cpp"
+		],
+		"description": "Create a Span class that stores up to N integers.",
+		"functions": [
+		  "addNumber()",
+		  "shortestSpan()",
+		  "longestSpan()"
+		],
+		"rules": [
+		  "Throw exception if adding beyond capacity",
+		  "Throw exception if span cannot be calculated"
+		],
+		"extra_requirement": "Implement a function to add multiple numbers using iterators"
+	  },
+	  {
+		"id": 7,
+		"title": "Exercise 02",
+		"name": "Mutated abomination",
+		"directory": "ex02",
+		"files": [
+		  "Makefile",
+		  "main.cpp",
+		  "MutantStack.h or MutantStack.hpp",
+		  "optional MutantStack.tpp"
+		],
+		"description": "Create a MutantStack class based on std::stack that also exposes iterators.",
+		"features": [
+		  "All std::stack methods",
+		  "Iterator support",
+		  "Ability to iterate through stack elements"
+		]
+	  },
+	  {
+		"id": 8,
+		"title": "Submission and peer-evaluation",
+		"rules": [
+		  "Submit code in Git repository",
+		  "Only repository content will be evaluated",
+		  "Evaluator may request small modifications",
+		  "Students must explain and modify code during defense"
+		]
+	  }
+	]
+  }

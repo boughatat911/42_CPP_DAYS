@@ -1,0 +1,82 @@
+{
+	"preliminaries": {
+	  "title": "Preliminaries",
+	  "cheating_note": "If cheating is suspected, the evaluation stops here. Use the 'Cheat' flag to report it.",
+	  "prerequisites": {
+		"points": 20,
+		"requirements": [
+		  "Code must compile with c++ using flags -Wall -Wextra -Werror",
+		  "Project must follow the C++98 standard",
+		  "STL containers and algorithms are allowed"
+		],
+		"do_not_grade_if": [
+		  "A function is implemented in a header file (except template functions)",
+		  "Makefile compiles without required flags or uses another compiler"
+		],
+		"forbidden_functions_if": [
+		  "Use of C functions (alloc, printf, free)",
+		  "Use of functions not allowed in the exercise guidelines",
+		  "Use of 'using namespace <ns_name>' or the 'friend' keyword",
+		  "Use of an external library or features newer than C++98"
+		]
+	  }
+	},
+	"exercises": [
+	  {
+		"name": "Exercise 00: Easy find",
+		"checks": [
+		  {
+			"name": "Template function",
+			"points": 30,
+			"requirements": [
+			  "There is a templated function easyfind(T, int)",
+			  "It uses STL algorithms",
+			  "Manual searching using iterators is not accepted"
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Exercise 01: Span",
+		"checks": [
+		  {
+			"name": "Class and member functions",
+			"points": 15,
+			"requirements": [
+			  "A class exists that complies with the subject requirements",
+			  "Member functions use STL algorithms where possible",
+			  "Shortest span is not computed only by subtracting the two lowest numbers"
+			]
+		  },
+		  {
+			"name": "Improved addNumber function",
+			"points": 15,
+			"requirements": [
+			  "There is a better way to add numbers than repeatedly calling addNumber()"
+			]
+		  }
+		]
+	  },
+	  {
+		"name": "Exercise 02: Mutated abomination",
+		"checks": [
+		  {
+			"name": "MutantStack class",
+			"points": 10,
+			"requirements": [
+			  "MutantStack class offers all std::stack methods",
+			  "It contains an iterator",
+			  "Operations from the subject example can be done using iterators"
+			]
+		  },
+		  {
+			"name": "Better tests",
+			"points": 10,
+			"requirements": [
+			  "There is at least a main() function with more tests than the subject example"
+			]
+		  }
+		]
+	  }
+	]
+  }
