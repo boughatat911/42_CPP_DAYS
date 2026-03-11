@@ -2,36 +2,42 @@
 
 Span::Span(){}
 
-Span::Span(unsigned int n):_n(n){}
+Span::Span(unsigned int _max):max(_max){}
 
-Span::Span(const Span &other)
-{	this->_n = other._n;
-	this->num = other.num;
-}
+Span::Span(const Span &other) : max(other.max), num(other.num){}
 
 Span &Span::operator=(const Span &other)
 {
 	if (this != &other)
 	{
-		this->_n = other._n;
+		this->max = other.max;
 		this->num = other.num;
 	}
-	return *this;
+	return (*this);
 }
 
 Span::~Span(){}
 
-void Span::addNumber(unsigned int n)
+void Span::addNumber(unsigned int _max)
 {
-	if (this->_n == num.size())
-		throw "3amer";
-	num.push_back(n);
+	if (this->max == num.size())
+		throw "cannot add another number! the span is already full!";
+	num.push_back(_max);
 }
+
+void Span::addNumber(std::vector<int>::iterator begin, std::vector<int>::iterator end)
+{
+    if (num.size() + std::distance(begin, end) > max)
+        throw std::exception();
+
+    num.insert(num.end(), begin, end);
+}
+
 
 unsigned int Span::shortestSpan()
 {
     if (num.size() <= 1)
-        throw "zid numbers";
+        throw "Not enough numbers";
 
     std::sort(num.begin(), num.end());
 
@@ -54,6 +60,9 @@ unsigned int Span::longestSpan()
     int min = *std::min_element(num.begin(), num.end());
     int max = *std::max_element(num.begin(), num.end());
 
-    return static_cast<unsigned int>(static_cast<long>(max) - static_cast<long>(min)
-    );
+    return max - (min);
+}
+unsigned int Span::getMax() const
+{
+	return this->max;
 }
