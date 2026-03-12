@@ -27,42 +27,42 @@ void Span::addNumber(unsigned int _max)
 
 void Span::addNumber(std::vector<int>::iterator begin, std::vector<int>::iterator end)
 {
-    if (num.size() + std::distance(begin, end) > max)
-        throw std::exception();
+	if (num.size() + std::distance(begin, end) > max)
+		throw "Capacity exceeded!";
 
-    num.insert(num.end(), begin, end);
+	num.insert(num.end(), begin, end);
 }
 
 
 unsigned int Span::shortestSpan()
 {
-    if (num.size() <= 1)
-        throw "Not enough numbers";
+	if (num.size() <= 1)
+		throw "Not enough numbers!";
 
-    std::sort(num.begin(), num.end());
+	std::sort(num.begin(), num.end());
 
-    unsigned int min = num[1] - num[0];
+	unsigned int min = num[1] - num[0];
 
-    for (size_t i = 1; i < num.size(); i++)
-    {
-        unsigned int diff = num[i] - num[i - 1];
-        if (diff < min)
-            min = diff;
-    }
-    return min;
+	for (size_t i = 1; i < num.size(); i++)
+	{
+		unsigned int diff = num[i] - num[i - 1];
+		if (diff < min)
+			min = diff;
+	}
+	return min;
 }
 
 unsigned int Span::longestSpan()
 {
-    if (num.size() <= 1)
-        throw "zid numbers";
+	if (num.size() <= 1)
+		throw "Not enough numbers!";
 
-    int min = *std::min_element(num.begin(), num.end());
-    int max = *std::max_element(num.begin(), num.end());
+	int min = *std::min_element(num.begin(), num.end());
+	int max = *std::max_element(num.begin(), num.end());
 
-    return max - (min);
+	return (max - min);
 }
 unsigned int Span::getMax() const
 {
-	return this->max;
+	return (this->max);
 }

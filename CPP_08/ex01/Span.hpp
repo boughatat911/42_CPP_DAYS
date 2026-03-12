@@ -3,12 +3,12 @@
 
 #include <iostream>
 #include <vector>
+#include <algorithm>
 
 class Span
 {
 	private:
 		unsigned int max;
-		// unsigned int sored;
 		std::vector<int> num;
 	public:
 		Span();
