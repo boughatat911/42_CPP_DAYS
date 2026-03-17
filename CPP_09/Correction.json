@@ -1,0 +1,132 @@
+{
+	"exercises": [
+	  {
+		"id": "ex00",
+		"title": "Bitcoin Exchange",
+		"sections": [
+		  {
+			"name": "Code review",
+			"points": 10,
+			"checks": [
+			  "Makefile is present with usual compilation rules",
+			  "Program uses at least one container",
+			  "Student can explain why this container was chosen"
+			],
+			"fail_condition": "If explanation is missing or requirements not met, evaluation stops"
+		  },
+		  {
+			"name": "Error handling",
+			"points": 10,
+			"checks": [
+			  "Program handles empty file",
+			  "Program handles invalid file content",
+			  "Program continues processing entire file despite errors",
+			  "Handles wrong dates",
+			  "Handles values > 1000 or < 0"
+			],
+			"fail_condition": "Any execution problem stops evaluation"
+		  },
+		  {
+			"name": "Main usage",
+			"points": 10,
+			"checks": [
+			  "Uses input.csv as parameter",
+			  "Allows modifying input.csv",
+			  "Correct execution with input.csv",
+			  "Manual verification of some dates",
+			  "Uses nearest lower date if exact date not found"
+			]
+		  }
+		]
+	  },
+	  {
+		"id": "ex01",
+		"title": "Reverse Polish Notation",
+		"sections": [
+		  {
+			"name": "Code review",
+			"points": 10,
+			"checks": [
+			  "Makefile is present with usual compilation rules",
+			  "Program uses at least one container",
+			  "Student can explain container choice",
+			  "Container must not be reused from ex00"
+			],
+			"fail_condition": "If conditions not met, evaluation stops"
+		  },
+		  {
+			"name": "Main usage",
+			"points": 10,
+			"checks": [
+			  "Program runs correctly with different formulas",
+			  "No requirement to handle parentheses or decimals"
+			],
+			"fail_condition": "Any execution problem stops evaluation"
+		  },
+		  {
+			"name": "Advanced usage",
+			"points": 10,
+			"checks": [
+			  {
+				"input": "8 9 * 9 - 9 - 9 - 4 - 1 +",
+				"expected": 42
+			  },
+			  {
+				"input": "9 8 * 4 * 4 / 2 + 9 - 8 - 8 - 1 - 6 -",
+				"expected": 42
+			  },
+			  {
+				"input": "1 2 * 2 / 2 + 5 * 6 - 1 3 * - 4 5 * * 8 /",
+				"expected": 15
+			  }
+			],
+			"notes": [
+			  "Use provided examples if needed",
+			  "Any execution issue stops evaluation"
+			]
+		  }
+		]
+	  },
+	  {
+		"id": "ex02",
+		"title": "PmergeMe",
+		"sections": [
+		  {
+			"name": "Code review",
+			"points": 10,
+			"checks": [
+			  "Makefile is present with usual compilation rules",
+			  "Program uses at least two containers",
+			  "Student explains container choices",
+			  "Merge-insert (Ford-Johnson) algorithm is implemented",
+			  "Algorithm used for each container"
+			],
+			"concepts_to_explain": [
+			  "Merge-insert logic and role of pairs",
+			  "Jacobsthal sequence",
+			  "Binary search process"
+			],
+			"fail_condition": [
+			  "Missing explanation",
+			  "Reusing container from previous exercises"
+			]
+		  },
+		  {
+			"name": "Main usage",
+			"points": 10,
+			"checks": [
+			  "Works with 5–10 integers",
+			  "Outputs sorted sequence correctly",
+			  "Handles large input (e.g. 3000 numbers using shell command)",
+			  "Student explains time difference between containers"
+			],
+			"commands": {
+			  "linux": "shuf -i 1-1000 -n 3000 | tr \"\\n\" \" \"",
+			  "osx": "jot -r 3000 1 1000 | tr '\\n' ' '"
+			},
+			"fail_condition": "Any execution or explanation issue stops evaluation"
+		  }
+		]
+	  }
+	]
+  }

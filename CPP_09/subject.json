@@ -1,0 +1,155 @@
+{
+	"module": {
+	  "title": "C++ - Module 09",
+	  "subtitle": "STL",
+	  "version": "3.1",
+	  "source": "en.subject.pdf"
+	},
+	"general_rules": {
+	  "compilation": [
+		"-Wall",
+		"-Wextra",
+		"-Werror",
+		"-std=c++98"
+	  ],
+	  "naming": [
+		"Directories: ex00, ex01, ...",
+		"UpperCamelCase class names",
+		"Files match class names (ClassName.hpp / .cpp)"
+	  ],
+	  "forbidden": [
+		"External libraries",
+		"C++11+ features",
+		"Boost",
+		"printf, malloc, free",
+		"using namespace (unless stated)",
+		"friend keyword (unless stated)"
+	  ],
+	  "design": [
+		"Orthodox Canonical Form required",
+		"No implementation in headers (except templates)",
+		"Avoid memory leaks",
+		"Use include guards"
+	  ]
+	},
+	"module_specific_rules": {
+	  "containers": [
+		"Must use at least one STL container per exercise",
+		"Exercise 02 requires at least two containers",
+		"A container used once cannot be reused in later exercises"
+	  ],
+	  "makefile": [
+		"Must compile with c++",
+		"No relinking",
+		"Rules: NAME, all, clean, fclean, re"
+	  ]
+	},
+	"ai_instructions": {
+	  "principles": [
+		"Build foundations without shortcuts",
+		"Focus on reasoning before using AI",
+		"Peer learning is encouraged",
+		"Learning > result"
+	  ],
+	  "restrictions": [
+		"Do not ask AI for direct answers",
+		"Understand concepts independently"
+	  ]
+	},
+	"exercises": [
+	  {
+		"id": "ex00",
+		"title": "Bitcoin Exchange",
+		"program": "btc",
+		"files": [
+		  "Makefile",
+		  "main.cpp",
+		  "BitcoinExchange.cpp",
+		  "BitcoinExchange.hpp"
+		],
+		"input_format": "date | value",
+		"constraints": {
+		  "date": "YYYY-MM-DD",
+		  "value": "0 to 1000 (int or float)"
+		},
+		"behavior": [
+		  "Reads CSV database of bitcoin prices",
+		  "Reads input file",
+		  "Outputs value * exchange rate",
+		  "If date not found → use closest lower date"
+		],
+		"errors": [
+		  "invalid file",
+		  "bad date",
+		  "negative number",
+		  "too large number"
+		],
+		"container_required": true
+	  },
+	  {
+		"id": "ex01",
+		"title": "Reverse Polish Notation",
+		"program": "RPN",
+		"files": [
+		  "Makefile",
+		  "main.cpp",
+		  "RPN.cpp",
+		  "RPN.hpp"
+		],
+		"input": "RPN expression as argument",
+		"constraints": [
+		  "Numbers < 10",
+		  "Operators: + - * /",
+		  "No brackets",
+		  "No decimals"
+		],
+		"behavior": [
+		  "Evaluate RPN expression",
+		  "Print result to stdout",
+		  "Print errors to stderr"
+		],
+		"container_required": true
+	  },
+	  {
+		"id": "ex02",
+		"title": "PmergeMe",
+		"program": "PmergeMe",
+		"files": [
+		  "Makefile",
+		  "main.cpp",
+		  "PmergeMe.cpp",
+		  "PmergeMe.hpp"
+		],
+		"input": "sequence of positive integers",
+		"algorithm": "Ford-Johnson merge-insert sort",
+		"requirements": [
+		  "Handle at least 3000 integers",
+		  "Use at least 2 containers",
+		  "Measure execution time per container"
+		],
+		"output": [
+		  "Before: unsorted sequence",
+		  "After: sorted sequence",
+		  "Time for container 1",
+		  "Time for container 2"
+		],
+		"notes": [
+		  "Avoid generic function for both containers",
+		  "Precision must show performance difference"
+		]
+	  }
+	],
+	"submission": {
+	  "rules": [
+		"Submit via Git repository",
+		"Only repo content is evaluated",
+		"File/folder names must be correct"
+	  ],
+	  "evaluation": [
+		"Possible small live modifications",
+		"Tests understanding of code",
+		"Should be quick to implement"
+	  ]
+	},
+	"citation": ":contentReference[oaicite:0]{index=0}"
+  }
