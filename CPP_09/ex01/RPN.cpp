@@ -37,16 +37,16 @@ void RPN::parse(const std::string &str)
 	while (ss >> token)
 	{
 		if (token.length() == 1 && isdigit(token[0]))
-		{
 			num.push(token[0] - '0');
-		}
 		else if (token == "+" || token == "-" || token == "*" || token == "/")
 		{
 			if (num.size() < 2)
 				throw "Error";
 
-			int b = num.top(); num.pop();
-			int a = num.top(); num.pop();
+			int b = num.top();
+			num.pop();
+			int a = num.top();
+			num.pop();
 
 			if (token == "+")
 				num.push(a + b);
@@ -62,9 +62,7 @@ void RPN::parse(const std::string &str)
 			}
 		}
 		else
-		{
 			throw "Error";
-		}
 	}
 
 	if (num.size() != 1)
