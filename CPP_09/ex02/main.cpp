@@ -8,7 +8,15 @@ int main(int ac, char **av)
 		return 1;
 	}
 
-	PmergeMe obj;
-	obj.parce(ac,av);
+	try
+	{
+		PmergeMe obj;
+		obj.parce(ac, av);
+		obj.process();
+	}
+	catch (std::exception &e)
+	{
+		std::cerr << "Error" << std::endl;
+	}
 	return 0;
 }
