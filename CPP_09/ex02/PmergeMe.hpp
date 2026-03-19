@@ -4,15 +4,25 @@
 #include <iostream>
 #include <vector>
 #include <deque>
+#include <algorithm>
+#include <ctime>
 
 class PmergeMe
 {
 	private:
 	std::vector<int> vec;
-	std::vector<std::pair<int,int> > v_pairs;
-	
 	std::deque<int> deq;
-	std::deque<std::pair<int,int> > d_pairs;
+
+	// Vector-specific Ford-Johnson helpers
+	void vec_merge_insert(std::vector<int> &v, int left, int right);
+	void vec_insert_with_jacobsthal(std::vector<int> &main, std::vector<int> &pend);
+
+	// Deque-specific Ford-Johnson helpers
+	void deq_merge_insert(std::deque<int> &d, int left, int right);
+	void deq_insert_with_jacobsthal(std::deque<int> &main, std::deque<int> &pend);
+
+	// Jacobsthal sequence generator
+	std::vector<int> jacobsthal_sequence(int size);
 
 	public:
 		PmergeMe();

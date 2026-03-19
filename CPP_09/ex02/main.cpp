@@ -14,9 +14,9 @@ int main(int ac, char **av)
 		obj.parce(ac, av);
 		obj.process();
 	}
-	catch (std::exception &e)
+	catch (const char* e)
 	{
-		std::cerr << "Error" << std::endl;
+		std::cerr << std::endl;
 	}
 	return 0;
 }
