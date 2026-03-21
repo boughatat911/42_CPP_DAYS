@@ -2,9 +2,7 @@
 #include <sstream>
 #include <limits.h>
 
-PmergeMe::PmergeMe()
-{
-}
+PmergeMe::PmergeMe(){}
 
 PmergeMe::PmergeMe(const PmergeMe &other)
 {
@@ -37,7 +35,7 @@ void PmergeMe::parce(int ac, char **av)
 		long tmp;
 		ss >> tmp;
 		if (tmp > INT_MAX || tmp < 0)
-		    throw "Error";
+			throw "Error";
 
 		num = static_cast<int>(tmp);
 		if (ss.fail() || !ss.eof())
@@ -57,8 +55,8 @@ void PmergeMe::parce(int ac, char **av)
 }
 
 // Jacobsthal sequence for Ford-Johnson insertion order
-// Generates: 1, 3, 5, 11, 21, 43, 85... up to size
-std::vector<int> PmergeMe::jacobsthal_sequence(int size) // role dyal jacobsthal sequence howa 1, 3, 5, 11, 21, 43, 85... hadi katbda b 1 w katzid 2*J(n-2) bach t9der t3ti order dyal insertion f Ford-Johnson sort
+// generates: 1, 3, 5, 11, 21, 43, 85... up to size
+std::vector<int> PmergeMe::jacobsthal_sequence(int size)
 {
 	std::vector<int> seq;
 	if (size <= 0)
@@ -85,7 +83,6 @@ std::vector<int> PmergeMe::jacobsthal_sequence(int size) // role dyal jacobsthal
 	return seq;
 }
 
-// Vector: Ford-Johnson merge-insert sort
 void PmergeMe::vec_insert_with_jacobsthal(std::vector<int> &main, std::vector<int> &pend)
 {
 	if (pend.empty())
@@ -93,7 +90,7 @@ void PmergeMe::vec_insert_with_jacobsthal(std::vector<int> &main, std::vector<in
 
 	std::vector<int> jacobsthal = jacobsthal_sequence(pend.size());
 	std::vector<bool> inserted(pend.size(), false);
-	// qdama ma nbdaw ninsertiw, kanb9aw ncheckiw 3la jacobsthal sequence bach n3rfou order dyal insertion, w kanmarkiw li insertina bach man3awdouch ninsertiw
+
 	for (size_t i = 0; i < jacobsthal.size(); i++) 
 	{
 		int idx = jacobsthal[i] - 1;
@@ -102,12 +99,11 @@ void PmergeMe::vec_insert_with_jacobsthal(std::vector<int> &main, std::vector<in
 
 		if (!inserted[idx])
 		{
-			std::vector<int>::iterator it = std::lower_bound(main.begin(), main.end(), pend[idx]); // lower_bound kat3ti position li kayna f main chain bach insertina 3liha pend[idx]
-			main.insert(it, pend[idx]); // insert f main chain 3la position li kayna f jacobsthal sequence
+			std::vector<int>::iterator it = std::lower_bound(main.begin(), main.end(), pend[idx]);
+			main.insert(it, pend[idx]);
 			inserted[idx] = true;
 		}
 	}
-	// ba3d ma insertina 3la jacobsthal sequence, kanmchiw ninsertiw li ba9i f pend li ma insertinach, w kancheckiw 3la inserted array bach maninsertiwch li insertina deja
 	for (size_t i = 0; i < pend.size(); i++)
 	{
 		if (!inserted[i])
@@ -131,7 +127,7 @@ void PmergeMe::vec_merge_insert(std::vector<int> &v, int left, int right)
 		return;
 	}
 	
-	std::vector<std::pair<int,int> > pairs; // 9ra o zid 9ra 3la pairs
+	std::vector<std::pair<int,int> > pairs;
 	std::vector<int> main_chain;
 	std::vector<int> pend_chain;
 	int stray = -1;
@@ -144,7 +140,7 @@ void PmergeMe::vec_merge_insert(std::vector<int> &v, int left, int right)
 			pairs.push_back(std::make_pair(v[i + 1], v[i]));
 	}
 	
-	if ((right - left + 1) % 2 == 1) // ila kan size number fardi (odd element)
+	if ((right - left + 1) % 2 == 1)
 		stray = v[right];
 	
 	for (size_t i = 0; i < pairs.size(); i++)
@@ -152,7 +148,7 @@ void PmergeMe::vec_merge_insert(std::vector<int> &v, int left, int right)
 	
 	vec_merge_insert(main_chain, 0, main_chain.size() - 1);
 	
-	for (size_t i = 0; i < pairs.size(); i++) // ex
+	for (size_t i = 0; i < pairs.size(); i++)
 		pend_chain.push_back(pairs[i].second);
 	
 	if (stray != -1)
@@ -281,8 +277,8 @@ void PmergeMe::process()
 	double time_d = (double)(end_d - start_d) / CLOCKS_PER_SEC * 1000000;
 
 	std::cout << "Time to process a range of " << v.size()
-	          << " elements with std::vector : " << time_v << " us" << std::endl;
+			<< " elements with std::vector : " << time_v << " us" << std::endl;
 
 	std::cout << "Time to process a range of " << d.size()
-	          << " elements with std::deque : " << time_d << " us" << std::endl;
+			<< " elements with std::deque : " << time_d << " us" << std::endl;
 }
