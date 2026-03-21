@@ -40,7 +40,7 @@ std::string remove_spaces(const std::string &str)
 			result += str[i];
 	}
 
-	return result;
+	return (result);
 }
 
 bool BitcoinExchange::is_valid_date(const std::string &date)
@@ -59,10 +59,10 @@ bool BitcoinExchange::is_valid_date(const std::string &date)
 	if (day < 1)
 		return false;
 
-	// Days per month
+	// days per month
 	int days_in_month[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 	
-	// Check for leap year (February has 29 days)
+	// check for leap year (February has 29 days)
 	if (month == 2 && ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)))
 		days_in_month[1] = 29;
 	
@@ -83,57 +83,57 @@ void BitcoinExchange::parce_input_file(const std::string &filename)
 
 	std::getline(file, line);
 	while (getline(file, line))
-{
-	size_t pos = line.find('|');
-	if (pos == std::string::npos)
 	{
-		std::cerr << "Error: bad input => " << line << std::endl;
-		continue;
+		size_t pos = line.find('|');
+		if (pos == std::string::npos)
+		{
+			std::cerr << "Error: bad input => " << line << std::endl;
+			continue;
+		}
+
+		date = remove_spaces(line.substr(0, pos));
+		num  = remove_spaces(line.substr(pos + 1));
+
+		if (num.empty() || date.empty() || !is_valid_date(date))
+		{
+			std::cerr << "Error: bad input => " << line << std::endl;
+			continue;
+		}
+
+		std::stringstream ss(num);
+		double value;
+		ss >> value;
+
+		if (ss.fail() || !ss.eof())
+		{
+			std::cerr << "Error: bad input => " << line << std::endl;
+			continue;
+		}
+
+		if (value < 0)
+		{
+			std::cerr << "Error: not a positive number." << std::endl;
+			continue;
+		}
+		if (value > 1000)
+		{
+			std::cerr << "Error: too large a number." << std::endl;
+			continue;
+		}
+
+		std::map<std::string, double>::iterator it = data.lower_bound(date);
+
+		if (it == data.begin() && it->first != date)
+		{
+			std::cerr << "Error: date not found in data" << std::endl;
+			continue;
+		}
+
+		if (it == data.end() || it->first != date)
+			it--;
+
+		std::cout << date << " => " << value << " = " << value * it->second << std::endl;
 	}
-
-	date = remove_spaces(line.substr(0, pos));
-	num  = remove_spaces(line.substr(pos + 1));
-
-	if (num.empty() || date.empty() || !is_valid_date(date))
-	{
-		std::cerr << "Error: bad input => " << line << std::endl;
-		continue;
-	}
-
-	std::stringstream ss(num);
-	double value;
-	ss >> value;
-
-	if (ss.fail() || !ss.eof())
-	{
-		std::cerr << "Error: bad input => " << line << std::endl;
-		continue;
-	}
-
-	if (value < 0)
-	{
-		std::cerr << "Error: not a positive number." << std::endl;
-		continue;
-	}
-	if (value > 1000)
-	{
-		std::cerr << "Error: too large a number." << std::endl;
-		continue;
-	}
-
-	std::map<std::string, double>::iterator it = data.lower_bound(date);
-
-	if (it == data.begin() && it->first != date)
-	{
-		std::cerr << "Error: date not found in data" << std::endl;
-		continue;
-	}
-
-	if (it == data.end() || it->first != date)
-		it--;
-
-	std::cout << date << " => " << value << " = " << value * it->second << std::endl;
-}
 	file.close();
 }
 
