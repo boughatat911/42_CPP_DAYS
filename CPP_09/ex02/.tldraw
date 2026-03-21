@@ -1,0 +1,683 @@
+===========================================
+FORD-JOHNSON MERGE-INSERT SORT (PmergeMe)
+===========================================
+
+OVERVIEW:
+---------
+This implementation uses the Ford-Johnson algorithm (also called merge-insertion sort)
+to sort positive integers using two containers: std::vector and std::deque.
+It measures and compares the performance of both containers.
+
+===========================================
+PROGRAM FLOW DIAGRAM
+===========================================
+
+┌─────────────────────────────────────────────────────────────┐
+│                        MAIN PROGRAM                         │
+│                         (main.cpp)                          │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+                   ┌──────────────────┐
+                   │  Create PmergeMe │
+                   │     object       │
+                   └──────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    STEP 1: PARSE INPUT                      │
+│                    parce(ac, av)                            │
+├─────────────────────────────────────────────────────────────┤
+│  Input: "3 5 9 7 4"                                         │
+│                                                             │
+│  For each argument:                                         │
+│    1. Convert to long                                       │
+│    2. Check: 0 <= num <= INT_MAX                            │
+│    3. Push to both vec and deq                              │
+│                                                             │
+│  vec = [3, 5, 9, 7, 4]                                      │
+│  deq = [3, 5, 9, 7, 4]                                      │
+│                                                             │
+│  Print: "Before: 3 5 9 7 4"                                 │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   STEP 2: PROCESS & SORT                    │
+│                      process()                              │
+├─────────────────────────────────────────────────────────────┤
+│  Create copies: v = vec, d = deq                            │
+│                                                             │
+│  ┌───────────────────┐       ┌───────────────────┐          │
+│  │  Sort with Vector │       │  Sort with Deque  │          │
+│  │   + Time it       │       │   + Time it       │          │
+│  └───────────────────┘       └───────────────────┘          │
+│           │                           │                     │
+│           ├───────────┬───────────────┤                     │
+│           ▼           ▼               ▼                     │
+│     vec_sort()   deq_sort()                                 │
+│           │           │                                     │
+│           └───────────┴───────────────┐                     │
+│                                       ▼                     │
+│                           FORD-JOHNSON ALGORITHM            │
+│                                                             │
+│  Print: "After: 3 4 5 7 9"                                  │
+│  Print: "Time to process... with std::vector : X us"        │
+│  Print: "Time to process... with std::deque : Y us"         │
+└─────────────────────────────────────────────────────────────┘
+
+===========================================
+FORD-JOHNSON DETAILED VISUAL BREAKDOWN
+===========================================
+
+Example Input: [3, 5, 9, 7, 4]
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  PHASE 1: PAIR AND COMPARE                                    ┃
+┃  Function: vec_merge_insert() lines 140-149                   ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  Original Array:
+  ┌───┬───┬───┬───┬───┐
+  │ 3 │ 5 │ 9 │ 7 │ 4 │
+  └───┴───┴───┴───┴───┘
+    │   │   │   │   │
+    └───┼───┘   └───┼───┘
+      Pair 1      Pair 2   (4 is stray - odd element)
+
+  Compare within each pair, keep LARGER first:
+  ┌───────────┐   ┌───────────┐   ┌───┐
+  │(5 > 3)    │   │(9 > 7)    │   │ 4 │ stray
+  │ [5, 3]    │   │ [9, 7]    │   └───┘
+  └───────────┘   └───────────┘
+    larger first    larger first
+
+  pairs = [(5,3), (9,7)]
+  stray = 4
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  PHASE 2: RECURSIVELY SORT MAIN CHAIN                         ┃
+┃  Function: vec_merge_insert() lines 151-154 (recursive)       ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  Extract LARGER elements from pairs:
+  pairs = [(5,3), (9,7)]
+            ↓      ↓
+  main_chain = [5, 9]  ← Need to sort these recursively
+
+  ┌─────────────────────────────────────────────────────┐
+  │  RECURSIVE CALL: vec_merge_insert([5, 9], 0, 1)     │
+  │                                                      │
+  │  Size = 2 (BASE CASE - lines 128-133)               │
+  │    if (5 > 9)? No → Already sorted                  │
+  │                                                      │
+  │  Return: [5, 9]                                      │
+  └─────────────────────────────────────────────────────┘
+
+  main_chain = [5, 9] ✓ SORTED
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  PHASE 3: BUILD PEND CHAIN                                       ┃
+┃  Function: vec_merge_insert() lines 156-160                      ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  Extract SMALLER elements from pairs:
+  pairs = [(5,3), (9,7)]
+            ↓      ↓
+  pend_chain = [3, 7]
+
+  Add stray if exists:
+  pend_chain = [3, 7, 4]
+
+  Current State:
+    main_chain = [5, 9]     ← Sorted
+    pend_chain = [3, 7, 4]  ← Need to insert into main
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  PHASE 4: JACOBSTHAL INSERTION                                   ┃
+┃  Function: vec_insert_with_jacobsthal() lines 90-120             ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  STEP 4.1: Generate Jacobsthal Sequence
+  ────────────────────────────────────────
+    Formula: J(n) = J(n-1) + 2*J(n-2)
+    Start: J(1)=1, J(2)=3
+    
+    pend_chain.size() = 3
+    J(1) = 1 ✓
+    J(2) = 3 ✓
+    J(3) = 3 + 2×1 = 5 > 3 ✗ (stop)
+    
+    jacobsthal = [1, 3]
+
+
+  STEP 4.2: Insert Using Jacobsthal Order
+  ────────────────────────────────────────
+  
+  ┌─ Insertion 1: Jacobsthal index 1 (pend[0] = 3) ────────┐
+  │                                                         │
+  │  main = [5, 9]                                          │
+  │                                                         │
+  │  Binary Search for 3:                                   │
+  │    ┌───┬───┐                                           │
+  │    │ 5 │ 9 │                                           │
+  │    └───┴───┘                                           │
+  │     ↑                                                   │
+  │     └─ 3 < 5, insert here                              │
+  │                                                         │
+  │  main = [3, 5, 9]                                       │
+  │  inserted[0] = true                                     │
+  └─────────────────────────────────────────────────────────┘
+
+  ┌─ Insertion 2: Jacobsthal index 3 (pend[2] = 4) ────────┐
+  │                                                         │
+  │  main = [3, 5, 9]                                       │
+  │                                                         │
+  │  Binary Search for 4:                                   │
+  │    ┌───┬───┬───┐                                       │
+  │    │ 3 │ 5 │ 9 │                                       │
+  │    └───┴───┴───┘                                       │
+  │         ↑                                               │
+  │         └─ 3 < 4 < 5, insert here                      │
+  │                                                         │
+  │  main = [3, 4, 5, 9]                                    │
+  │  inserted[2] = true                                     │
+  └─────────────────────────────────────────────────────────┘
+
+
+  STEP 4.3: Insert Remaining Elements
+  ────────────────────────────────────
+  
+  Check inserted[] = [true, false, true]
+                            ↑
+                      pend[1]=7 not inserted
+
+  ┌─ Final Insertion: pend[1] = 7 ─────────────────────────┐
+  │                                                         │
+  │  main = [3, 4, 5, 9]                                    │
+  │                                                         │
+  │  Binary Search for 7:                                   │
+  │    ┌───┬───┬───┬───┐                                   │
+  │    │ 3 │ 4 │ 5 │ 9 │                                   │
+  │    └───┴───┴───┴───┘                                   │
+  │                 ↑                                       │
+  │                 └─ 5 < 7 < 9, insert here              │
+  │                                                         │
+  │  main = [3, 4, 5, 7, 9]                                 │
+  └─────────────────────────────────────────────────────────┘
+
+  ✓ FINAL SORTED ARRAY: [3, 4, 5, 7, 9]
+
+
+===========================================
+RECURSIVE TREE VISUALIZATION
+===========================================
+
+For larger example: [3, 5, 9, 7, 4, 2, 8, 6]
+
+vec_merge_insert([3, 5, 9, 7, 4, 2, 8, 6])
+│
+├─ Pairs: [(5,3), (9,7), (4,2), (8,6)]
+│
+├─ main_chain = [5, 9, 4, 8]
+│   │
+│   └─ vec_merge_insert([5, 9, 4, 8])  ← RECURSIVE
+│       │
+│       ├─ Pairs: [(9,5), (8,4)]
+│       │
+│       ├─ main_chain = [9, 8]
+│       │   │
+│       │   └─ vec_merge_insert([9, 8])  ← RECURSIVE
+│       │       │
+│       │       └─ Size 2: swap → [8, 9] ✓ BASE CASE
+│       │
+│       ├─ pend_chain = [5, 4]
+│       │
+│       └─ Insert with Jacobsthal:
+│           [8, 9] + [5, 4]
+│           → Insert 5: [5, 8, 9]
+│           → Insert 4: [4, 5, 8, 9] ✓
+│
+├─ pend_chain = [3, 7, 2, 6]
+│
+└─ Insert with Jacobsthal:
+    main = [4, 5, 8, 9]
+    pend = [3, 7, 2, 6]
+    jacobsthal = [1, 3] (for size 4)
+    
+    → Insert pend[0]=3: [3, 4, 5, 8, 9]
+    → Insert pend[2]=2: [2, 3, 4, 5, 8, 9]
+    → Insert pend[1]=7: [2, 3, 4, 5, 7, 8, 9]
+    → Insert pend[3]=6: [2, 3, 4, 5, 6, 7, 8, 9] ✓
+
+
+===========================================
+BINARY SEARCH VISUALIZATION (lower_bound)
+===========================================
+
+Inserting element 7 into [3, 4, 5, 9]:
+
+  Array:  [3, 4, 5, 9]
+  Target: 7
+
+  Step 1: Check middle (index 2)
+          [3, 4, 5, 9]
+                ↑
+          5 < 7 → search right half
+
+  Step 2: Check middle of right half (index 3)
+          [3, 4, 5, 9]
+                    ↑
+          7 < 9 → insert position found!
+
+  Insert at position 3:
+          [3, 4, 5, 7, 9]
+
+
+===========================================
+JACOBSTHAL SEQUENCE GENERATION
+===========================================
+
+  Function: jacobsthal_sequence() lines 61-87
+  
+  Formula: J(n) = J(n-1) + 2 × J(n-2)
+  
+  Sequence Generation for size = 10:
+  
+  J(1) = 1                           → seq = [1]
+  J(2) = 3                           → seq = [1, 3]
+  J(3) = J(2) + 2×J(1) = 3 + 2×1 = 5 → seq = [1, 3, 5]
+  J(4) = J(3) + 2×J(2) = 5 + 2×3 = 11 > 10 (stop)
+  
+  Final: [1, 3, 5]
+  
+  This sequence minimizes the number of comparisons needed
+  during binary insertion, proven to be optimal!
+
+
+===========================================
+COMPLETE EXECUTION FLOW DIAGRAM
+===========================================
+
+┌─────────────────────────────────────────────────────────────┐
+│                    START PROGRAM                            │
+└──────────────────────┬──────────────────────────────────────┘
+                       │
+                       ▼
+        ┌──────────────────────────────┐
+        │  Parse Command Line Args     │
+        │  Validate & Store in:        │
+        │    • std::vector<int> vec    │
+        │    • std::deque<int> deq     │
+        └──────────────┬───────────────┘
+                       │
+                       ▼
+        ┌──────────────────────────────┐
+        │  Print "Before:" sequence    │
+        └──────────────┬───────────────┘
+                       │
+                       ▼
+        ┌──────────────────────────────┐
+        │    Create copies: v, d       │
+        └──────────────┬───────────────┘
+                       │
+           ┌───────────┴───────────┐
+           │                       │
+           ▼                       ▼
+  ┌────────────────┐      ┌────────────────┐
+  │  Start Timer   │      │  Start Timer   │
+  │  vec_sort(v)   │      │  deq_sort(d)   │
+  │  End Timer     │      │  End Timer     │
+  └────────┬───────┘      └────────┬───────┘
+           │                       │
+           └───────────┬───────────┘
+                       │
+                       ▼
+        ┌──────────────────────────────┐
+        │  Print "After:" sequence     │
+        │  Print Vector Time           │
+        │  Print Deque Time            │
+        └──────────────┬───────────────┘
+                       │
+                       ▼
+                   ┌───────┐
+                   │  END  │
+                   └───────┘
+
+
+===========================================
+DETAILED WALKTHROUGH WITH 8 ELEMENTS
+===========================================
+
+Input: [3, 5, 9, 7, 4, 2, 8, 6]
+
+                    ┌────────────────────────┐
+                    │   [3, 5, 9, 7, 4, 2, 8, 6]   │
+                    └───────────┬────────────┘
+                                │
+                                ▼
+        ╔═══════════════════════════════════════════╗
+        ║  STEP 1: CREATE PAIRS (larger first)      ║
+        ╚═══════════════════════════════════════════╝
+                                │
+                                ▼
+         ┌─────┐  ┌─────┐  ┌─────┐  ┌─────┐
+         │(5,3)│  │(9,7)│  │(4,2)│  │(8,6)│
+         └─────┘  └─────┘  └─────┘  └─────┘
+            │        │        │        │
+            └────────┴────────┴────────┘
+                     │
+                     ▼
+        ╔═══════════════════════════════════════════╗
+        ║  STEP 2: EXTRACT MAIN CHAIN (larger els)  ║
+        ╚═══════════════════════════════════════════╝
+                     │
+                     ▼
+              [5, 9, 4, 8]  ← needs recursive sort
+                     │
+        ┌────────────┴────────────┐
+        │  RECURSIVE LEVEL 1      │
+        │  vec_merge_insert       │
+        │  ([5, 9, 4, 8])         │
+        └────────────┬────────────┘
+                     │
+                     ▼
+         ┌─────┐  ┌─────┐
+         │(9,5)│  │(8,4)│  ← Pairs
+         └─────┘  └─────┘
+            │        │
+            └────┬───┘
+                 ▼
+            [9, 8]  ← Main chain
+                 │
+    ┌────────────┴────────────┐
+    │  RECURSIVE LEVEL 2      │
+    │  vec_merge_insert       │
+    │  ([9, 8])               │
+    └────────────┬────────────┘
+                 │
+                 ▼
+         ┌───────────────┐
+         │  BASE CASE!   │
+         │  Size = 2     │
+         │  Swap if need │
+         │  [8, 9] ✓     │
+         └───────┬───────┘
+                 │
+                 ▼ Return [8, 9]
+         ┌───────────────────────────────┐
+         │  Back to RECURSIVE LEVEL 1    │
+         │                               │
+         │  main = [8, 9]                │
+         │  pend = [5, 4]                │
+         │                               │
+         │  Jacobsthal insert:           │
+         │  • Insert 5 → [5, 8, 9]       │
+         │  • Insert 4 → [4, 5, 8, 9] ✓  │
+         └───────────┬───────────────────┘
+                     │
+                     ▼ Return [4, 5, 8, 9]
+        ┌────────────────────────────────┐
+        │  Back to ORIGINAL CALL         │
+        │                                │
+        │  main = [4, 5, 8, 9] ✓ sorted  │
+        │  pend = [3, 7, 2, 6]           │
+        └────────────┬───────────────────┘
+                     │
+                     ▼
+        ╔═══════════════════════════════════════════╗
+        ║  STEP 3: JACOBSTHAL INSERT PEND INTO MAIN ║
+        ╚═══════════════════════════════════════════╝
+                     │
+                     ▼
+    Generate jacobsthal = [1, 3] for size 4
+                     │
+         ┌───────────┴───────────┐
+         │                       │
+         ▼                       ▼
+    J[1]=1 (pend[0]=3)      J[3]=3 (pend[2]=2)
+         │                       │
+         ▼                       ▼
+    Insert 3 into           Insert 2 into
+    [4, 5, 8, 9]           [3, 4, 5, 8, 9]
+         │                       │
+         ▼                       ▼
+    [3, 4, 5, 8, 9]        [2, 3, 4, 5, 8, 9]
+         │                       │
+         └───────────┬───────────┘
+                     │
+                     ▼
+         Insert remaining: pend[1]=7, pend[3]=6
+                     │
+         ┌───────────┴───────────┐
+         │                       │
+         ▼                       ▼
+    Insert 7 into           Insert 6 into
+    [2,3,4,5,8,9]          [2,3,4,5,7,8,9]
+         │                       │
+         ▼                       ▼
+    [2,3,4,5,7,8,9]        [2,3,4,5,6,7,8,9]
+         │                       │
+         └───────────┬───────────┘
+                     │
+                     ▼
+              ┌─────────────┐
+              │  ✓ SORTED!  │
+              └─────────────┘
+
+
+===========================================
+FORD-JOHNSON vs STANDARD MERGE SORT
+===========================================
+
+  Standard Merge Sort:
+  ┌──────────────────────────────┐
+  │  Split → Sort → Merge        │
+  │  Comparisons: ~ n log(n)     │
+  └──────────────────────────────┘
+
+  Ford-Johnson (Merge-Insert):
+  ┌──────────────────────────────────────────┐
+  │  Pair → Sort Main → Insert with          │
+  │  Jacobsthal sequence                     │
+  │  Comparisons: ~ n log(n) - 1.4n          │
+  │  (Fewer comparisons!)                    │
+  └──────────────────────────────────────────┘
+
+
+===========================================
+MEMORY LAYOUT COMPARISON
+===========================================
+
+  std::vector<int>:
+  ┌───┬───┬───┬───┬───┬───┬───┬───┐
+  │ 2 │ 3 │ 4 │ 5 │ 6 │ 7 │ 8 │ 9 │  Contiguous memory
+  └───┴───┴───┴───┴───┴───┴───┴───┘
+   ↑
+   Single memory block
+   + Better cache locality
+   + Faster sequential access
+   - Expensive insertions (shift elements)
+
+  std::deque<int>:
+  ┌─────┐    ┌─────┐    ┌─────┐
+  │ 2 3 │───→│ 4 5 │───→│ 6 7 │    Multiple blocks
+  └─────┘    └─────┘    └─────┘
+      ↑
+   Array of pointers to blocks
+   + Better for insertions
+   + No reallocation needed
+   - Slightly worse cache performance
+
+
+===========================================
+FUNCTION CALL HIERARCHY
+===========================================
+
+main()
+  │
+  └─→ PmergeMe::parce(ac, av)
+        │ • Parse & validate input
+        │ • Store in vec and deq
+        │ • Print "Before:"
+        │
+  └─→ PmergeMe::process()
+        │
+        ├─→ vec_sort(v)
+        │     │
+        │     └─→ vec_merge_insert(v, 0, size-1)
+        │           │
+        │           ├─→ Create pairs (larger first)
+        │           │
+        │           ├─→ vec_merge_insert(main_chain, ...) [RECURSIVE]
+        │           │     │
+        │           │     └─→ ... (keeps recursing until size <= 2)
+        │           │
+        │           └─→ vec_insert_with_jacobsthal(main, pend)
+        │                 │
+        │                 ├─→ jacobsthal_sequence(pend.size())
+        │                 │
+        │                 └─→ std::lower_bound() + insert [multiple times]
+        │
+        └─→ deq_sort(d)
+              │
+              └─→ deq_merge_insert(d, 0, size-1)
+                    │
+                    └─→ (same logic as vector version)
+
+
+===========================================
+KEY FUNCTIONS BREAKDOWN
+===========================================
+
+1. jacobsthal_sequence(int size) - lines 61-87
+   - Generates Jacobsthal numbers: 1, 3, 5, 11, 21...
+   - Formula: J(n) = J(n-1) + 2*J(n-2)
+   - Used to determine insertion order
+
+2. vec_merge_insert(vector, left, right) - lines 122-166
+   - Main recursive function for vector sorting
+   - Pairs elements, sorts main chain recursively
+   - Calls insertion with Jacobsthal sequence
+
+3. vec_insert_with_jacobsthal(main, pend) - lines 90-120
+   - Inserts pend elements into sorted main chain
+   - Uses Jacobsthal sequence for optimal order
+   - Uses binary search (lower_bound) for each insertion
+   - Tracks inserted elements to avoid duplicates
+
+4. vec_sort(vector) - lines 168-174
+   - Entry point for vector sorting
+   - Calls vec_merge_insert on entire array
+
+5. DEQUE versions (lines 177-261)
+   - Same algorithm, different container type
+   - deq_merge_insert(), deq_insert_with_jacobsthal(), deq_sort()
+
+===========================================
+PERFORMANCE COMPARISON
+===========================================
+
+process() function - lines 263-289
+
+1. Creates copies of original data for both containers
+2. Measures sorting time for std::vector using clock()
+3. Measures sorting time for std::deque using clock()
+4. Prints results in microseconds (us)
+
+VECTOR vs DEQUE:
+- Vector: Better cache locality, faster for sequential access
+- Deque: Better for insertions, composed of multiple blocks
+- Ford-Johnson minimizes comparisons, but containers affect performance
+
+===========================================
+TIME COMPLEXITY
+===========================================
+
+Ford-Johnson Algorithm:
+- Comparisons: ~n log₂(n) - (1.4... * n)
+- Better than standard merge sort in number of comparisons
+- Asymptotically optimal for comparison-based sorting
+
+Space Complexity: O(n)
+- Stores pairs, main chain, pend chain
+
+===========================================
+EXAMPLE COMPLETE RUN
+===========================================
+
+Input: ./PmergeMe 3 5 9 7 4
+
+Before: 3 5 9 7 4
+
+Step-by-step:
+1. Parse: vec = [3, 5, 9, 7, 4], deq = [3, 5, 9, 7, 4]
+
+2. Pairing:
+   pairs = [(5,3), (9,7)]
+   stray = 4
+
+3. Main chain (larger elements):
+   [5, 9]
+   
+4. Recursively sort main:
+   Pair: [(9,5)]
+   Main: [9]
+   Pend: [5]
+   Insert 5: [5, 9]
+
+5. Pend chain (smaller elements + stray):
+   [3, 7, 4]
+
+6. Jacobsthal insertion:
+   jacobsthal = [1, 3] (for size 3)
+   - Insert pend[0]=3 into [5,9] -> [3,5,9]
+   - Insert pend[2]=4 into [3,5,9] -> [3,4,5,9]
+   - Insert pend[1]=7 into [3,4,5,9] -> [3,4,5,7,9]
+
+After: 3 4 5 7 9
+
+Time to process a range of 5 elements with std::vector : X.XX us
+Time to process a range of 5 elements with std::deque : Y.YY us
+
+===========================================
+KEY OPTIMIZATION INSIGHTS
+===========================================
+
+1. JACOBSTHAL SEQUENCE BENEFIT:
+   - Minimizes worst-case binary search comparisons
+   - Ensures optimal insertion order
+   - Mathematical proof exists for optimality
+
+2. BINARY SEARCH (lower_bound):
+   - O(log n) per insertion
+   - Works because main chain is always sorted
+
+3. TWO-CONTAINER COMPARISON:
+   - Vector: Contiguous memory, better cache performance
+   - Deque: Multiple memory blocks, better for insertions
+   - Real-world performance depends on data size
+
+4. RECURSIVE STRUCTURE:
+   - Divide-and-conquer approach
+   - Base case: 2 elements (simple swap)
+   - Combines sorted results efficiently
+
+===========================================
+COMMON PITFALLS & EDGE CASES
+===========================================
+
+1. Odd number of elements -> handle "stray" element
+2. Single element -> already sorted
+3. Two elements -> simple comparison
+4. Empty array -> return immediately
+5. Negative numbers -> error in parsing
+6. Overflow checking -> validate against INT_MAX
+7. Non-numeric input -> stringstream validation
+
+===========================================
+END OF EXPLANATION
+===========================================

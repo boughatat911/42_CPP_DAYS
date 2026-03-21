@@ -75,7 +75,6 @@ std::vector<int> PmergeMe::jacobsthal_sequence(int size) // role dyal jacobsthal
 	while (true)
 	{
 		int j_curr = j_prev1 + 2 * j_prev2;  // J(n) = J(n-1) + 2*J(n-2)
-		std::cout << "Jacobsthal: " << j_curr << std::endl;
 		if (j_curr > size)
 			break;
 		seq.push_back(j_curr);
