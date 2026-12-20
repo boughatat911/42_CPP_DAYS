@@ -7,15 +7,15 @@
 
 int main()
 {
-	int x = 4;
+	const int x = 4;
 	const Animal* arr[x];
 
 	// for dogs
 	for (int i = 0; i < x / 2; i++)
 		arr[i] = new Dog();
 	// for cats
-		for (int i = x / 2; i < x; i++)
-			arr[i] = new Cat();
+	for (int i = x / 2; i < x; i++)
+		arr[i] = new Cat();
 	// delete all
 	for (int i = 0; i < x; i++)
 		delete arr[i];
